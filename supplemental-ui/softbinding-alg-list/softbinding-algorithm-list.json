@@ -22,12 +22,12 @@
         "type": "watermark",
         "decodedMediaTypes": [
             "audio",
-            "video",
-            "image"
+            "video"
         ],
         "entryMetadata": {
             "description": "ATSC watermarking (A/334, A/335, A/336)",
             "dateEntered": "2024-05-17T15:43:00.000Z",
+            "dateLastUpdated": "2026-09-12T16:30:00Z",
             "contact": "atsc@atsc.org",
             "informationalUrl": "https://www.atsc.org/atsc-documents/a3362017-content-recovery-redistribution-scenarios/"
         }
