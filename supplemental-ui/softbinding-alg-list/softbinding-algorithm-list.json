@@ -1408,5 +1408,84 @@
             "contact": "info@lumid.tech",
             "informationalUrl": "https://lumid.tech/fingerprinting"
         }
+    },
+    {
+        "identifier": 85,
+        "alg": "com.a21social.videoseal.1",
+        "type": "watermark",
+        "decodedMediaTypes": [
+            "video"
+        ],
+        "encodedMediaTypes": [
+            "video/mp4"
+        ],
+        "entryMetadata": {
+            "description": "A21 Social deployment of Meta FAIR's Video Seal 1.0 invisible video watermark. Embeds a 256-bit payload (64-bit A21 Social prefix + 192-bit per-video identifier) into the luma plane of every AI-generated dealer video before C2PA signing; the identifier resolves to the video's page and its signed original, so its C2PA manifest can be recovered after re-encoding or metadata stripping (EU AI Act Art. 50(2) second marking layer).",
+            "dateEntered": "2026-12-03T00:00:00Z",
+            "contact": "hello@a21social.com",
+            "informationalUrl": "https://a21social.com/provenance"
+        }
+    },
+    {
+        "identifier": 86,
+        "alg": "ai.wazza.videoseal.1",
+        "type": "watermark",
+        "decodedMediaTypes": [
+            "image",
+            "video"
+        ],
+        "encodedMediaTypes": [
+            "image/png",
+            "image/jpeg",
+            "image/webp",
+            "video/mp4",
+            "video/quicktime"
+        ],
+        "entryMetadata": {
+            "description": "Wazza Pro deployment of Meta FAIR's Video Seal 1.0 invisible watermark (256-bit model, MIT, weights unchanged) in every AI-generated picture and video frame. The first 128 message bits are a fixed tag, the ASCII bytes 'wazza.ai/mark/v1'; the last 128 bits are the file's mark id, a random UUID that the file's C2PA manifest also carries (assertion ai.wazza.mark) and that resolves to the record of how the file was made (EU AI Act Art. 50(2) second marking layer).",
+            "dateEntered": "2026-12-05T00:00:00Z",
+            "contact": "info@wazza.ai",
+            "informationalUrl": "https://app.wazza.ai/check#interop"
+        }
+    },
+    {
+        "identifier": 87,
+        "alg": "ai.wazza.audioseal.1",
+        "type": "watermark",
+        "decodedMediaTypes": [
+            "audio"
+        ],
+        "encodedMediaTypes": [
+            "audio/mpeg",
+            "audio/wav",
+            "audio/flac",
+            "audio/mp4"
+        ],
+        "entryMetadata": {
+            "description": "Wazza Pro deployment of Meta FAIR's AudioSeal 0.2 invisible audio watermark (16-bit message, MIT, weights unchanged) in AI-generated sound effects, music, voices and dubs. The message is the ASCII bytes 'Wz' for every file, so a match means 'made with AI by Wazza Pro'; the file's mark id is in its C2PA manifest (assertion ai.wazza.mark).",
+            "dateEntered": "2026-12-05T00:00:00Z",
+            "contact": "info@wazza.ai",
+            "informationalUrl": "https://app.wazza.ai/check#interop"
+        }
+    },
+    {
+        "identifier": 88,
+        "alg": "com.widar.watermark.1",
+        "type": "watermark",
+        "decodedMediaTypes": [
+            "audio",
+            "image",
+            "text",
+            "video"
+        ],
+        "entryMetadata": {
+            "description": "widar invisible watermark for AI-generated images, audio, video and text; its identifier recovers the original C2PA manifest through widar's soft binding resolution API",
+            "dateEntered": "2026-12-08T00:00:00.000Z",
+            "contact": "security@bynn.com",
+            "informationalUrl": "https://widar.com/c2pa/recover"
+        },
+        "softBindingResolutionApis": [
+            "https://api.widar.com/c2pa/softbinding"
+        ]
     }
 ]
