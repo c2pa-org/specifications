@@ -13,6 +13,8 @@
   },
   "scripts": {
     "llm-export": "node scripts/llm-export/generate.js build/site",
-    "test:llm-export": "node --test 'scripts/llm-export/test/*.test.js'"
+    "test:llm-export": "node --test 'scripts/llm-export/test/*.test.js'",
+    "versions-json": "node scripts/versions-json/generate.js build/site",
+    "test:versions-json": "node --test 'scripts/versions-json/test/*.test.js'"
   }
 }
