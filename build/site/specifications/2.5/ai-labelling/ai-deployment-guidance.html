@@ -1,0 +1,537 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <title>Content Credentials: Deployment Guidance :: C2PA Specifications</title>
+    <link rel="canonical" href="https://spec.c2pa.org/specifications/specifications/2.5/ai-labelling/ai-deployment-guidance.html">
+    <meta name="generator" content="Antora 3.1.14">
+<link rel="stylesheet" href="../../../_/css/site.css">
+<link rel="stylesheet" href="../../../_/css/c2pa-branding.css">
+<link rel="icon" type="image/svg+xml" sizes="any" href="../../../_/img/C2PA-favicon.svg">
+<link rel="mask-icon" href="../../../_/img/C2PA-logo.svg" color="#e40046">
+<link rel="stylesheet" href="../../../pagefind/pagefind-ui.css">
+<script src="../../../pagefind/pagefind-ui.js"></script>
+<script>
+  window.addEventListener('DOMContentLoaded', function () {
+    new PagefindUI({
+      element: '#search',
+      showImages: false,
+      excerptLength: 15,
+      resetStyles: false
+    });
+  });
+</script>
+  </head>
+  <body class="article">
+<header class="header">
+  <nav class="navbar">
+   <div class="navbar-brand">
+    <a class="navbar-item logo" title="C2PA" href="https://c2pa.org"><img src="../../../_/img/C2PA-logo.svg" alt="C2PA" width="96"></a>
+      <a class="navbar-item title" href="https://spec.c2pa.org/specifications/specifications/2.5.1/index.html">C2PA Specifications</a>
+      <button class="navbar-burger" data-target="topbar-nav">
+        <span></span>
+        <span></span>
+        <span></span>
+      </button>
+    </div>
+    <div id="topbar-nav" class="navbar-menu">
+      <div class="navbar-end">
+        <div class="navbar-item hide-for-print">
+          <div id="search"></div>
+        </div>
+        <div class="navbar-item has-dropdown is-hoverable">
+          <div class="navbar-link">Download</div>
+          <div class="navbar-dropdown">
+            <a class="navbar-item" href="../../2.3/specs/_attachments/C2PA_Specification.pdf" target="_blank">Technical Specifications (2.3)</a>
+            <a class="navbar-item" href="../../2.3/explainer/_attachments/Explainer.pdf" target="_blank">Explainer (2.3)</a>
+            <a class="navbar-item" href="../../2.3/guidance/_attachments/Guidance.pdf" target="_blank">Guidance for Implementers (2.3)</a>
+            <a class="navbar-item" href="../../2.3/specs/_attachments/C2PA_Schemas.zip" target="_blank">CDDL and JSON Schemas (2.3)</a>
+            <hr class="navbar-divider">
+            <a class="navbar-item" href="../../2.2/specs/_attachments/C2PA_Specification.pdf" target="_blank">Technical Specifications (2.2)</a>
+            <a class="navbar-item" href="../../2.2/explainer/_attachments/Explainer.pdf" target="_blank">Explainer (2.2)</a>
+            <a class="navbar-item" href="../../1.3/ux/_attachments/UX_Recommendations.pdf" target="_blank">UX Recommendations</a>
+            <a class="navbar-item" href="../../1.0/security/_attachments/Security_Considerations.pdf" target="_blank">Security Considerations</a>
+            <a class="navbar-item" href="../../1.0/security/_attachments/Harms_Modelling.pdf" target="_blank">Harms Modelling</a>
+          </div>
+        </div>
+        <a class="navbar-item github" href="https://github.com/c2pa-org" target="_blank" rel="noopener" aria-label="C2PA on GitHub" title="C2PA on GitHub">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16" width="20" height="20" fill="#000" role="img" aria-hidden="true" style="display:block">
+            <path fill-rule="evenodd" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8Z"></path>
+          </svg>
+        </a>
+      </div>
+    </div>
+  </nav>
+</header>
+<span hidden data-pagefind-filter="version:2.5"></span>
+<div class="body">
+<div class="nav-container" data-component="specifications" data-version="2.5">
+  <aside class="nav">
+    <div class="panels">
+<div class="nav-panel-menu is-active" data-panel="menu">
+  <nav class="nav-menu">
+    <button class="nav-menu-toggle" aria-label="Toggle expand/collapse all" style="display: none"></button>
+    <h3 class="title"><a href="../index.html">C2PA Specifications</a></h3>
+<ul class="nav-list">
+  <li class="nav-item" data-depth="0">
+<ul class="nav-list">
+  <li class="nav-item" data-depth="1">
+    <button class="nav-item-toggle"></button>
+    <span class="nav-text">Technical Specifications</span>
+<ul class="nav-list">
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../specs/C2PA_Specification.html">Content Credentials</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../crJSON/crjson-format.html">Content Credentials JSON (crJSON)</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../../1.4/attestations/attestation.html">Attestations</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../../2.4/softbinding/Decoupled.html">Soft Binding API</a>
+  </li>
+</ul>
+  </li>
+  <li class="nav-item" data-depth="1">
+    <button class="nav-item-toggle"></button>
+    <span class="nav-text">Informative Documents</span>
+<ul class="nav-list">
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../../2.2/explainer/Explainer.html">Explainer</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../../2.2/guidance/Guidance.html">Guidance for Implementers</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../../2.2/ux/UX_Recommendations.html">User Experience Guidance</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../../2.4/security/Security_Considerations.html">C2PA Security Considerations</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../../2.4/security/Harms_Modelling.html">C2PA Harms Modelling</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../../2.3/ai-ml/ai_ml.html">Guidance for Artificial Intelligence and Machine Learning</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../../2.4/music/guidance_applying_content_credential_music_assets.html">Guidance for Music Assets</a>
+  </li>
+</ul>
+  </li>
+  <li class="nav-item" data-depth="1">
+    <button class="nav-item-toggle"></button>
+    <span class="nav-text">Recommendations</span>
+<ul class="nav-list">
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../../2.4/identity/identity.html">Human and Organizational Identity Recommendation</a>
+  </li>
+</ul>
+  </li>
+</ul>
+  </li>
+</ul>
+  </nav>
+</div>
+<div class="nav-panel-explore" data-panel="explore">
+  <div class="context">
+    <span class="title">C2PA Specifications</span>
+    <span class="version">2.5</span>
+  </div>
+  <ul class="components">
+    <li class="component is-current">
+      <div class="title"><a href="../../2.5.1/index.html">C2PA Specifications</a></div>
+      <ul class="versions">
+        <li class="version is-latest">
+          <a href="../../2.5.1/index.html">2.5.1</a>
+        </li>
+        <li class="version is-current">
+          <a href="../index.html">2.5</a>
+        </li>
+        <li class="version">
+          <a href="../../2.4/index.html">2.4</a>
+        </li>
+        <li class="version">
+          <a href="../../2.3/index.html">2.3</a>
+        </li>
+        <li class="version">
+          <a href="../../2.2/index.html">2.2</a>
+        </li>
+        <li class="version">
+          <a href="../../2.1/index.html">2.1</a>
+        </li>
+        <li class="version">
+          <a href="../../2.0/index.html">2.0</a>
+        </li>
+        <li class="version">
+          <a href="../../1.4/index.html">1.4</a>
+        </li>
+        <li class="version">
+          <a href="../../1.3/index.html">1.3</a>
+        </li>
+        <li class="version">
+          <a href="../../1.2/index.html">1.2</a>
+        </li>
+        <li class="version">
+          <a href="../../1.1/index.html">1.1</a>
+        </li>
+        <li class="version">
+          <a href="../../1.0/index.html">1.0</a>
+        </li>
+      </ul>
+    </li>
+  </ul>
+</div>
+    </div>
+  </aside>
+</div>
+<main class="article">
+<div class="toolbar" role="navigation">
+<button class="nav-toggle"></button>
+  <a href="../../2.5.1/index.html" class="home-link"></a>
+<nav class="breadcrumbs" aria-label="breadcrumbs">
+  <ul>
+    <li><a href="../index.html">C2PA Specifications</a></li>
+    <li><a href="ai-deployment-guidance.html">Content Credentials: Deployment Guidance</a></li>
+  </ul>
+</nav>
+<div class="page-versions">
+  <button class="version-menu-toggle" title="Show other versions of page">2.5</button>
+  <div class="version-menu">
+    <a class="version is-missing" href="../../2.5.1/index.html">2.5.1</a>
+    <a class="version is-current" href="ai-deployment-guidance.html">2.5</a>
+    <a class="version is-missing" href="../../2.4/index.html">2.4</a>
+    <a class="version is-missing" href="../../2.3/index.html">2.3</a>
+    <a class="version is-missing" href="../../2.2/index.html">2.2</a>
+    <a class="version is-missing" href="../../2.1/index.html">2.1</a>
+    <a class="version is-missing" href="../../2.0/index.html">2.0</a>
+    <a class="version is-missing" href="../../1.4/index.html">1.4</a>
+    <a class="version is-missing" href="../../1.3/index.html">1.3</a>
+    <a class="version is-missing" href="../../1.2/index.html">1.2</a>
+    <a class="version is-missing" href="../../1.1/index.html">1.1</a>
+    <a class="version is-missing" href="../../1.0/index.html">1.0</a>
+  </div>
+</div>
+</div>
+  <div class="content">
+<aside class="toc sidebar" data-title="Contents" data-levels="2">
+  <div class="toc-menu"></div>
+</aside>
+<article class="doc">
+<h1 class="page">Content Credentials: Deployment Guidance</h1>
+<div id="toc" class="toc">
+<div id="toctitle">Table of Contents</div>
+<ul class="sectlevel1">
+<li><a href="#_about_this_document">About This Document</a></li>
+<li><a href="#_introduction">1. Introduction</a></li>
+<li><a href="#_content_credentials_capabilities_overview">2. Content Credentials Capabilities Overview</a></li>
+<li><a href="#_the_c2pa_conformance_program">3. The C2PA Conformance Program</a></li>
+<li><a href="#_other_implementations">4. Other Implementations</a></li>
+<li><a href="#_how_to_get_started_a_step_by_step_guide">5. How to Get Started: A Step-by-Step Guide</a>
+<ul class="sectlevel2">
+<li><a href="#_identify_your_role_in_the_c2pa_ecosystem">5.1. Identify Your Role in the C2PA Ecosystem</a></li>
+<li><a href="#_choose_a_tool_or_platform_that_supports_content_credentials">5.2. Choose a Tool or Platform That Supports Content Credentials</a></li>
+<li><a href="#_generating_and_attaching_content_credentials_to_ai_generated_content">5.3. Generating and Attaching Content Credentials to AI-Generated Content</a></li>
+<li><a href="#_verifying_and_displaying_content_credentials">5.4. Verifying and Displaying Content Credentials</a></li>
+<li><a href="#_embedding_a_verifier_on_your_websites">5.5. Embedding a Verifier on your Websites</a></li>
+</ul>
+</li>
+<li><a href="#_for_more_information">6. For More Information</a></li>
+<li><a href="#_appendix">7. Appendix</a></li>
+</ul>
+</div>
+<div class="sect1">
+<h2 id="_about_this_document"><a class="anchor" href="#_about_this_document"></a>About This Document</h2>
+<div class="sectionbody">
+<div class="paragraph">
+<p>This document was prepared by the <a href="https://c2pa.org/">Coalition for Content Provenance and Authenticity</a> (C2PA) as a brief explainer for any entity (business, government, organization etc..) interested in implementing the C2PA specification.</p>
+</div>
+<div class="paragraph">
+<p>The C2PA is the open standards organization responsible for developing and maintaining the <a href="https://spec.c2pa.org/specifications/specifications/2.4/index.html">Content Credentials specification</a> (the standard). Content Credentials help people understand where a digital file came from (for example, whether it was made by a person or generated/edited by AI) and whether key information about that file has been altered. This guide gives a practical, non-technical overview of what Content Credentials are, what to ask vendors for, and how to choose products that support Content Credentials in a reliable way.</p>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="_introduction"><a class="anchor" href="#_introduction"></a>1. Introduction</h2>
+<div class="sectionbody">
+<div class="paragraph">
+<p>C2PA is a non-profit, multi-stakeholder standards body hosted by the Linux Foundation. It created Content Credentials so that publishers, agencies, and the public can quickly answer practical questions about a file such as: Who created it? Was AI used? Was it edited after it was created? Content Credentials are designed to work across many products and platforms, so that implementers can rely on a consistent approach instead of one-off vendor labels.</p>
+</div>
+<div class="paragraph">
+<p>At a high level, Content Credentials work like a tamper-evident packet that travels with a file. The packet is digitally signed, which helps tools detect whether the information has been changed since it was attached. When a product supports Content Credentials, it can attach this packet when content is created or edited, and other products can read it later to show a clear history of what happened to the file.</p>
+</div>
+<div class="paragraph">
+<p>Though often conflated, the C2PA technical specification is distinct from watermarking and fingerprinting technology. When combined, they can form what is referred to as "Durable Content Credentials."</p>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="_content_credentials_capabilities_overview"><a class="anchor" href="#_content_credentials_capabilities_overview"></a>2. Content Credentials Capabilities Overview</h2>
+<div class="sectionbody">
+<div class="paragraph">
+<p>The C2PA standard for Content Credentials — currently on version 2.4 — supports a broad range of media types and file formats, making it applicable across virtually every category of digital content that an organization is likely to encounter or produce. For images, the spec supports widely used image formats including JPEG, PNG, TIFF, and WebP, among many others. For video, it supports MP4, as well as support for live video streaming and distribution, a significant capability for distributing real-time or recorded communications. Audio formats including MP3, WAV, and AIFF are supported, as are documents such as PDF and common Office file formats. A full list of supported file formats is available in the C2PA technical specification, which can be found <a href="https://spec.c2pa.org/specifications/specifications/2.4/specs/C2PA_Specification.html_supported_formats">here</a>.</p>
+</div>
+<div class="paragraph">
+<p>Content Credentials can also record a straightforward "change history" for a file—such as whether it was created, edited, cropped, resized, translated, redacted, or published. For transparency needs, one especially important feature is that the standard supports clear statements when AI was used to generate content or to make edits (both significant and minor). When present, those statements can be read by other tools that support Content Credentials, giving everyone a consistent way to spot AI-generated or AI-modified material.</p>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="_the_c2pa_conformance_program"><a class="anchor" href="#_the_c2pa_conformance_program"></a>3. The C2PA Conformance Program</h2>
+<div class="sectionbody">
+<div class="paragraph">
+<p>C2PA runs a formal Conformance Program that helps purchasers confirm whether a product implements the Content Credentials standard correctly and with specific security assurances. Products that complete this program are listed publicly as having passed conformity assessment. Selecting a product that has passed this assessment reduces risk: it provides an independent signal that the product correctly implements the standard and meets a minimum bar of security and assures interoperability. The program covers three categories of participants: generator products (tools that create and attach Content Credentials to digital content), validator products (tools that read and verify Content Credentials), and certificate authorities (the entities that issue the cryptographic signing certificates that underpin the trust model). Conforming products are held to published security requirements and must demonstrate correctness before being listed on the official C2PA Conforming Products List.</p>
+</div>
+<div class="paragraph">
+<p>The <a href="https://spec.c2pa.org/conformance-explorer/">Conformance Explorer</a> allows anyone to browse and search the Conforming Products List and related Trust Lists. The lists can be used to confirm whether a vendor&#8217;s product has completed the conformance process and, where relevant, whether the product&#8217;s signing certificates are on the official C2PA Trust List. This can give additional assurance on the security and reliability of C2PA implementations and that those will be detected and treated accordingly by conformant C2PA validators.</p>
+</div>
+<div class="paragraph">
+<p>While central to the future of the C2PA ecosystem, the conformance program is a relatively new effort that was launched June 4th, 2025. Since its launch, 54 products from 31 companies have passed conformance (as of May 14, 2026), and over 120 additional companies have submitted expressions of interest to participate in the program. C2PA expects the number of assessed products to drastically increase over time as the C2PA ecosystem will use the conformance program for interoperability and security. Buyers/acquirers should be aware that there is a queue to go through the conformance program at the time this document was written.</p>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="_other_implementations"><a class="anchor" href="#_other_implementations"></a>4. Other Implementations</h2>
+<div class="sectionbody">
+<div class="paragraph">
+<p>As noted above, not all C2PA implementations have gone through the Conformance program; however, they may still self-assert that they meet the requirements of the C2PA specification. Buyers/acquirers may wish to verify that a product <em>and</em> configuration reliably produces, preserves, and displays Content Credentials in the real workflows and interoperates with other systems (as needed) because the standard can be implemented in multiple ways.</p>
+</div>
+<div class="paragraph">
+<p>Please note the outputs of non-conformant implementations may not always interoperate with other implementations. To verify a non-conformant implementation before selection, ask the vendor to provide a short demo or screenshots showing:</p>
+</div>
+<div class="olist arabic">
+<ol class="arabic">
+<li>
+<p>how Content Credentials are attached on output,</p>
+</li>
+<li>
+<p>how AI-generated or AI-modified content is indicated,</p>
+</li>
+<li>
+<p>which default settings ensure credentials are applied without relying on individual users, and</p>
+</li>
+<li>
+<p>if the outputs are recognized as carrying valid Content Credentials by downstream tools and platforms.</p>
+</li>
+</ol>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="_how_to_get_started_a_step_by_step_guide"><a class="anchor" href="#_how_to_get_started_a_step_by_step_guide"></a>5. How to Get Started: A Step-by-Step Guide</h2>
+<div class="sectionbody">
+<div class="sect2">
+<h3 id="_identify_your_role_in_the_c2pa_ecosystem"><a class="anchor" href="#_identify_your_role_in_the_c2pa_ecosystem"></a>5.1. Identify Your Role in the C2PA Ecosystem</h3>
+<div class="paragraph">
+<p>Before selecting tools or updating workflows, determine how you interact with digital content. Some scenarios often involve more than one role:</p>
+</div>
+<div class="ulist">
+<ul>
+<li>
+<p><strong>Producer</strong>: You create or publish digital content, such as official photos or AI-generated images. Producers use tools that attach Content Credentials during creation or editing.</p>
+</li>
+<li>
+<p><strong>Validator</strong>: You review or publish content created by others and need to verify its provenance. This includes displaying Content Credentials on public websites or internal review systems.</p>
+</li>
+</ul>
+</div>
+<div class="paragraph">
+<p>Understanding your role helps you choose the right tools and set the right expectations with vendors.</p>
+</div>
+</div>
+<div class="sect2">
+<h3 id="_choose_a_tool_or_platform_that_supports_content_credentials"><a class="anchor" href="#_choose_a_tool_or_platform_that_supports_content_credentials"></a>5.2. Choose a Tool or Platform That Supports Content Credentials</h3>
+<div class="paragraph">
+<p>The most important decision in this process is selecting tools that meet the needs of your workflow by attaching, preserving, or displaying Content Credentials. Start by defining your needs (for example: Content Credentials are applied by default for agency AI outputs; Content Credentials are preserved through your publishing workflow; and staff or the public can verify them easily). When evaluating a tool, one should ask the vendor to demonstrate:</p>
+</div>
+<div class="olist arabic">
+<ol class="arabic">
+<li>
+<p><strong>How Content Credentials are attached</strong> when content is created or exported.</p>
+</li>
+<li>
+<p><strong>How AI-generated or AI-modified content is indicated</strong> in the tool&#8217;s interface.</p>
+</li>
+<li>
+<p><strong>Whether Content Credentials are applied automatically</strong> without relying on individuals to enable a setting.</p>
+</li>
+<li>
+<p><strong>How Content Credentials are preserved</strong> end-to-end across your workflow.</p>
+</li>
+<li>
+<p><strong>Whether the tool&#8217;s signing approach is recognized</strong> by verification tools used in your workflow.</p>
+</li>
+</ol>
+</div>
+<div class="paragraph">
+<p>These demonstrations should reflect the <em>actual workflow</em> you use, not idealized or one-off scenarios.</p>
+</div>
+</div>
+<div class="sect2">
+<h3 id="_generating_and_attaching_content_credentials_to_ai_generated_content"><a class="anchor" href="#_generating_and_attaching_content_credentials_to_ai_generated_content"></a>5.3. Generating and Attaching Content Credentials to AI-Generated Content</h3>
+<div class="paragraph">
+<p>When AI-generated content is created by an application that supports Content Credentials, the tool will:</p>
+</div>
+<div class="olist arabic">
+<ol class="arabic">
+<li>
+<p>Record that the asset was newly created.</p>
+</li>
+<li>
+<p>Attach an assertion identifying the content as AI-generated.</p>
+</li>
+<li>
+<p>Log key details such as the tool used and a creation timestamp.</p>
+</li>
+<li>
+<p>Cryptographically sign the Content Credential and embed it into the file.</p>
+</li>
+</ol>
+</div>
+<div class="paragraph">
+<p>The practical workflow is simple:</p>
+</div>
+<div class="olist arabic">
+<ol class="arabic">
+<li>
+<p>Generate content using your AI.</p>
+</li>
+<li>
+<p>Before publishing, confirm the asset carries Content Credentials. Most tools will indicate this in their interface.</p>
+</li>
+<li>
+<p>Avoid screen-shotting or re-exporting the file through tools that remove metadata, as this can strip the embedded Content Credentials. Always work with the original exported file.</p>
+</li>
+<li>
+<p>If edits are needed, use tools that support Content Credentials so that the edit history can be appended to the existing provenance chain.</p>
+</li>
+</ol>
+</div>
+</div>
+<div class="sect2">
+<h3 id="_verifying_and_displaying_content_credentials"><a class="anchor" href="#_verifying_and_displaying_content_credentials"></a>5.4. Verifying and Displaying Content Credentials</h3>
+<div class="paragraph">
+<p>Whether you are verifying received content or preparing to publish content to the public, the verification step confirms that Content Credentials are present, intact, and trustworthy.</p>
+</div>
+<div class="paragraph">
+<p><strong>To verify a file:</strong></p>
+</div>
+<div class="olist arabic">
+<ol class="arabic">
+<li>
+<p>Visit <a href="http://verify.contentauthenticity.org"><strong>verify.contentauthenticity.org</strong></a>, a free, publicly available verification tool that accepts uploaded files and displays their Content Credentials.</p>
+</li>
+<li>
+<p>Upload the file. The tool will indicate whether Content Credentials are present and whether they are valid and/or trusted.</p>
+</li>
+<li>
+<p>Review the provenance summary, which will show who signed the content, when, what tool was used. In addition, be sure to review whether it was flagged as AI-generated or modified.</p>
+</li>
+</ol>
+</div>
+<div class="paragraph">
+<p><strong>Verification results:</strong></p>
+</div>
+<div class="ulist">
+<ul>
+<li>
+<p><strong>Valid</strong>: The Content Credential is cryptographically intact and neither it nor the digital content has been tampered with, but the signer may not be on the C2PA Trust List.</p>
+</li>
+<li>
+<p><strong>Trusted</strong>: The Content Credential is intact and the signer is on the C2PA Trust List.</p>
+</li>
+<li>
+<p><strong>No Content Credentials found</strong>: The file either was not created with a conformant tool or the Content Credentials were stripped during handling.</p>
+</li>
+</ul>
+</div>
+<div class="paragraph">
+<p>You should treat content with missing or invalid Content Credentials cautiously.</p>
+</div>
+</div>
+<div class="sect2">
+<h3 id="_embedding_a_verifier_on_your_websites"><a class="anchor" href="#_embedding_a_verifier_on_your_websites"></a>5.5. Embedding a Verifier on your Websites</h3>
+<div class="paragraph">
+<p>When publishing AI-generated or modified content publicly, displaying Content Credentials to your audience is the final step in the transparency chain. The goal is to allow the public to click on an image or piece of digital content and see its provenance, similar to how the Department of Defense has implemented this on its Defense Visual Information Distribution Service (<a href="https://www.dvidshub.net/image/8868038/california-governor-newsom-joins-federal-and-state-leaders-launch-new-phase-property-debris-removal">DVIDS</a>) media platform or platforms like LinkedIn and YouTube display Content Credentials.</p>
+</div>
+<div class="olist arabic">
+<ol class="arabic">
+<li>
+<p>Link to or embed <a href="http://verify.contentauthenticity.org"><strong>verify.contentauthenticity.org</strong></a> on pages that host AI-generated or modified content, allowing visitors to upload and inspect files themselves. (Other tools that support the C2PA standard are also available for this purpose.)</p>
+</li>
+<li>
+<p>Where technically feasible, work with your web team to display the "<strong>Cr</strong> icon" (the Content Credentials badge, as described <a href="https://contentcredentials.org/introducing-official-content-credentials-icon/">here</a>) with AI-generated assets on your site. Clicking the icon surfaces the provenance panel to the user.</p>
+</li>
+<li>
+<p>Include plain-language messaging near AI-generated or modified content explaining what Content Credentials are and what the "<strong>Cr</strong> icon" means — most members of the public will not be familiar with the standard yet.</p>
+</li>
+<li>
+<p>Ensure your implementation meets WCAG accessibility standards.</p>
+</li>
+</ol>
+</div>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="_for_more_information"><a class="anchor" href="#_for_more_information"></a>6. For More Information</h2>
+<div class="sectionbody">
+<div class="paragraph">
+<p>For more information, clarifications, or questions please contact <a href="mailto:info@c2pa.org">info@c2pa.org</a>.</p>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="_appendix"><a class="anchor" href="#_appendix"></a>7. Appendix</h2>
+<div class="sectionbody">
+<div class="paragraph">
+<p><strong>Content Credentials</strong> are the core of the C2PA standard. They are cryptographically-bound information embedded directly into digital content that records its origins, any modifications made to it, and the tools or processes involved. Because they are digitally signed, any tampering leaves a detectable trace. For AI-generated content specifically, Content Credentials can identify that an image or video was produced by a generative AI model, which model or platform produced it, and when.</p>
+</div>
+<div class="paragraph">
+<p><strong>Watermarking</strong>, as used in this context, refers to imperceptible hidden data embedded within the content itself. Unlike embedded information, a watermark is designed to survive actions that would strip or separate a file from its credentials, such as screen-shotting or re-recording. However, watermarks can only carry a small amount of data, and can in some cases be removed or spoofed. But when present, the watermark serves as a persistent signal that the content is associated with a particular Content Credentials, even if the embedded version is lost.</p>
+</div>
+<div class="paragraph">
+<p><strong>Fingerprinting</strong> creates a numerical value derived from the content&#8217;s actual pixels, frames, or audio waveforms, similar to how a music-matching service can identify a song from a short sample. The fingerprint is stored alongside the Content Credential and can be recomputed later to attempt to match content back to its provenance record, even if the embedded information has been removed or lost. Unlike watermarking, fingerprinting requires no information to be embedded in the digital content itself.</p>
+</div>
+<div class="paragraph">
+<p>No single technique is sufficient on its own: embedded information can be stripped, watermarks can be defeated, and fingerprint matching is probabilistic rather than exact. Durable Content Credentials offer the potential to combine all three into a unified, layered approach that ensures provenance information can be recovered no matter where content travels or how it is redistributed.</p>
+</div>
+<div class="paragraph">
+<p>It is this layered combination of secure metadata, watermarking, and fingerprinting that is possible with the C2PA specification that makes the C2PA technical standard the most comprehensive solution available for establishing transparent, verifiable provenance, including for AI-generated or modified content.</p>
+</div>
+</div>
+</div>
+</article>
+  </div>
+</main>
+</div>
+<footer class="footer">
+  <div class="footer-main">
+    <figure class="footer-brand">
+      <a class="logo" href="https://c2pa.org"><img src="../../../_/img/C2PA-logo.svg" alt="C2PA" width="96"></a>
+      <figcaption class="footer-brand-name"><a href="https://c2pa.org">C2PA</a></figcaption>
+    </figure>
+    <ul class="footer-brand-links">
+      <li><a href="https://c2pa.org" target="_blank" rel="noopener">Home</a></li>
+      <li><a href="https://spec.c2pa.org/specifications">Docs</a></li>
+      <li><a href="https://github.com/c2pa-org" target="_blank" rel="noopener">Project</a></li>
+    </ul>
+    <p class="footer-brand-follow">
+      <a href="https://twitter.com/c2pa_org" title="Follow us on Twitter" target="_blank" rel="noopener"><img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='%231d9bf0'%3E%3Cpath d='M23 3a10.9 10.9 0 01-3.14 1.53 4.48 4.48 0 00-7.86 3v1A10.66 10.66 0 013 4s-4 9 5 13a11.64 11.64 0 01-7 2s9 5 20 5a9.5 9.5 0 00-9-5.5c4.75 2.25 9 0 11-4s1-8.2 0-11c-.5-.55-.5-1-1-1.2z'/%3E%3C/svg%3E" alt="Twitter logo" class="logo" width="24" style="display:inline; margin-right:0.25em;"><span class="handle">@C2PA_org</span></a>
+    </p>
+  </div>
+  <div class="footer-legal">
+    <p>Copyright © 2026 Coalition for Content Provenance and Authenticity (C2PA). Except where noted, the content is licensed under a Creative Commons Attribution 4.0 International (CC BY 4.0) license.</p>
+    <p>The <a href="https://gitlab.com/antora/antora-ui-default" target="_blank" rel="noopener">UI for this site</a> is the Antora default UI, licensed under the MPL-2.0 license.</p>
+  </div>
+  <div class="footer-thanks">
+    <p>Thanks to our <a href="https://c2pa.org/membership/" target="_blank" rel="noopener">membership</a> for helping to make this project possible.</p>
+    <p>Authored in AsciiDoc.<br>Produced by <a href="https://antora.org" target="_blank" rel="noopener">Antora</a> and <a href="https://asciidoctor.org" target="_blank" rel="noopener">Asciidoctor</a>.</p>
+  </div>
+</footer>
+<script id="site-script" src="../../../_/js/site.js" data-ui-root-path="../../../_"></script>
+<script async src="../../../_/js/vendor/highlight.js"></script>
+  </body>
+</html>

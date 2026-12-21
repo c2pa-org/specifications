@@ -4,7 +4,7 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width,initial-scale=1">
     <title>Content Credentials : C2PA Technical Specification :: C2PA Specifications</title>
-    <link rel="canonical" href="https://spec.c2pa.org/specifications/specifications/2.5/specs/C2PA_Specification.html">
+    <link rel="canonical" href="https://spec.c2pa.org/specifications/specifications/2.5.1/specs/C2PA_Specification.html">
     <meta name="generator" content="Antora 3.1.14">
 <link rel="stylesheet" href="../../../_/css/site.css">
 <link rel="stylesheet" href="../../../_/css/c2pa-branding.css">
@@ -26,9 +26,9 @@
   <body class="article">
 <header class="header">
   <nav class="navbar">
-    <div class="navbar-brand">
-      <a class="navbar-item logo" title="C2PA" href="https://c2pa.org"><img src="../../../_/img/C2PA-logo.svg" alt="C2PA" width="96"></a>
-      <a class="navbar-item title" href="https://spec.c2pa.org/specifications/specifications/2.5/index.html">C2PA Specifications</a>
+   <div class="navbar-brand">
+    <a class="navbar-item logo" title="C2PA" href="https://c2pa.org"><img src="../../../_/img/C2PA-logo.svg" alt="C2PA" width="96"></a>
+      <a class="navbar-item title" href="https://spec.c2pa.org/specifications/specifications/2.5.1/index.html">C2PA Specifications</a>
       <button class="navbar-burger" data-target="topbar-nav">
         <span></span>
         <span></span>
@@ -142,9 +142,12 @@
   </div>
   <ul class="components">
     <li class="component is-current">
-      <div class="title"><a href="../index.html">C2PA Specifications</a></div>
+      <div class="title"><a href="../../2.5.1/index.html">C2PA Specifications</a></div>
       <ul class="versions">
-        <li class="version is-current is-latest">
+        <li class="version is-latest">
+          <a href="../../2.5.1/index.html">2.5.1</a>
+        </li>
+        <li class="version is-current">
           <a href="../index.html">2.5</a>
         </li>
         <li class="version">
@@ -187,7 +190,7 @@
 <main class="article">
 <div class="toolbar" role="navigation">
 <button class="nav-toggle"></button>
-  <a href="../index.html" class="home-link"></a>
+  <a href="../../2.5.1/index.html" class="home-link"></a>
 <nav class="breadcrumbs" aria-label="breadcrumbs">
   <ul>
     <li><a href="../index.html">C2PA Specifications</a></li>
@@ -198,6 +201,7 @@
 <div class="page-versions">
   <button class="version-menu-toggle" title="Show other versions of page">2.5</button>
   <div class="version-menu">
+    <a class="version" href="../../2.5.1/specs/C2PA_Specification.html">2.5.1</a>
     <a class="version is-current" href="C2PA_Specification.html">2.5</a>
     <a class="version" href="../../2.4/specs/C2PA_Specification.html">2.4</a>
     <a class="version" href="../../2.3/specs/C2PA_Specification.html">2.3</a>
@@ -3295,12 +3299,12 @@ In the case of JPEG 1 files, this can be achieved either by eliminating padding 
 <p>At this point, the temporary claim is complete and can be added to the C2PA Manifest being created.</p>
 </div>
 <div class="paragraph">
-<p>Since the claim is only temporary at this time, it is not possible to sign it. To ensure the claim signature box contains a valid CBOR structure, create a temporary <code>COSE_Sign1_Tagged</code> structure as described in {8152}, section 4.2. The <code>COSE_Sign1_Tagged</code> is a tag byte followed by a <code>COSE_Sign1</code> structure, which is a four-element CBOR array. Construct the array as follows:</p>
+<p>Since the claim is only temporary at this time, it is not possible to sign it. To ensure the claim signature box contains a valid CBOR structure, create a temporary <code>COSE_Sign1_Tagged</code> structure as described in <a href="https://www.rfc-editor.org/info/rfc8152">RFC 8152</a>, section 4.2. The <code>COSE_Sign1_Tagged</code> is a tag byte followed by a <code>COSE_Sign1</code> structure, which is a four-element CBOR array. Construct the array as follows:</p>
 </div>
 <div class="ulist">
 <ul>
 <li>
-<p>The first element is the <code>protected</code> header bucket ({8152}, section 3). Create an empty bucket by placing a <code>bstr</code> of size 0 in this position.</p>
+<p>The first element is the <code>protected</code> header bucket (<a href="https://www.rfc-editor.org/info/rfc8152">RFC 8152</a>, section 3). Create an empty bucket by placing a <code>bstr</code> of size 0 in this position.</p>
 </li>
 <li>
 <p>The second element is the <code>unprotected</code> header bucket, which is a CBOR map. Create a map of 1 pair. Use the string <code>pad</code> as the label, and place a <code>bstr</code> of the desired padding size filled with zero bytes (0x00) as the value. A 25 kilobyte size is recommended for the initial size of this padding.</p>

@@ -1,0 +1,1511 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <title>Use of Content Credentials to identify synthetic and non-synthetic content :: C2PA Specifications</title>
+    <link rel="canonical" href="https://spec.c2pa.org/specifications/specifications/2.5/ai-labelling/identification-of-content.html">
+    <meta name="generator" content="Antora 3.1.14">
+<link rel="stylesheet" href="../../../_/css/site.css">
+<link rel="stylesheet" href="../../../_/css/c2pa-branding.css">
+<link rel="icon" type="image/svg+xml" sizes="any" href="../../../_/img/C2PA-favicon.svg">
+<link rel="mask-icon" href="../../../_/img/C2PA-logo.svg" color="#e40046">
+<link rel="stylesheet" href="../../../pagefind/pagefind-ui.css">
+<script src="../../../pagefind/pagefind-ui.js"></script>
+<script>
+  window.addEventListener('DOMContentLoaded', function () {
+    new PagefindUI({
+      element: '#search',
+      showImages: false,
+      excerptLength: 15,
+      resetStyles: false
+    });
+  });
+</script>
+  </head>
+  <body class="article">
+<header class="header">
+  <nav class="navbar">
+   <div class="navbar-brand">
+    <a class="navbar-item logo" title="C2PA" href="https://c2pa.org"><img src="../../../_/img/C2PA-logo.svg" alt="C2PA" width="96"></a>
+      <a class="navbar-item title" href="https://spec.c2pa.org/specifications/specifications/2.5.1/index.html">C2PA Specifications</a>
+      <button class="navbar-burger" data-target="topbar-nav">
+        <span></span>
+        <span></span>
+        <span></span>
+      </button>
+    </div>
+    <div id="topbar-nav" class="navbar-menu">
+      <div class="navbar-end">
+        <div class="navbar-item hide-for-print">
+          <div id="search"></div>
+        </div>
+        <div class="navbar-item has-dropdown is-hoverable">
+          <div class="navbar-link">Download</div>
+          <div class="navbar-dropdown">
+            <a class="navbar-item" href="../../2.3/specs/_attachments/C2PA_Specification.pdf" target="_blank">Technical Specifications (2.3)</a>
+            <a class="navbar-item" href="../../2.3/explainer/_attachments/Explainer.pdf" target="_blank">Explainer (2.3)</a>
+            <a class="navbar-item" href="../../2.3/guidance/_attachments/Guidance.pdf" target="_blank">Guidance for Implementers (2.3)</a>
+            <a class="navbar-item" href="../../2.3/specs/_attachments/C2PA_Schemas.zip" target="_blank">CDDL and JSON Schemas (2.3)</a>
+            <hr class="navbar-divider">
+            <a class="navbar-item" href="../../2.2/specs/_attachments/C2PA_Specification.pdf" target="_blank">Technical Specifications (2.2)</a>
+            <a class="navbar-item" href="../../2.2/explainer/_attachments/Explainer.pdf" target="_blank">Explainer (2.2)</a>
+            <a class="navbar-item" href="../../1.3/ux/_attachments/UX_Recommendations.pdf" target="_blank">UX Recommendations</a>
+            <a class="navbar-item" href="../../1.0/security/_attachments/Security_Considerations.pdf" target="_blank">Security Considerations</a>
+            <a class="navbar-item" href="../../1.0/security/_attachments/Harms_Modelling.pdf" target="_blank">Harms Modelling</a>
+          </div>
+        </div>
+        <a class="navbar-item github" href="https://github.com/c2pa-org" target="_blank" rel="noopener" aria-label="C2PA on GitHub" title="C2PA on GitHub">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16" width="20" height="20" fill="#000" role="img" aria-hidden="true" style="display:block">
+            <path fill-rule="evenodd" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8Z"></path>
+          </svg>
+        </a>
+      </div>
+    </div>
+  </nav>
+</header>
+<span hidden data-pagefind-filter="version:2.5"></span>
+<div class="body">
+<div class="nav-container" data-component="specifications" data-version="2.5">
+  <aside class="nav">
+    <div class="panels">
+<div class="nav-panel-menu is-active" data-panel="menu">
+  <nav class="nav-menu">
+    <button class="nav-menu-toggle" aria-label="Toggle expand/collapse all" style="display: none"></button>
+    <h3 class="title"><a href="../index.html">C2PA Specifications</a></h3>
+<ul class="nav-list">
+  <li class="nav-item" data-depth="0">
+<ul class="nav-list">
+  <li class="nav-item" data-depth="1">
+    <button class="nav-item-toggle"></button>
+    <span class="nav-text">Technical Specifications</span>
+<ul class="nav-list">
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../specs/C2PA_Specification.html">Content Credentials</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../crJSON/crjson-format.html">Content Credentials JSON (crJSON)</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../../1.4/attestations/attestation.html">Attestations</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../../2.4/softbinding/Decoupled.html">Soft Binding API</a>
+  </li>
+</ul>
+  </li>
+  <li class="nav-item" data-depth="1">
+    <button class="nav-item-toggle"></button>
+    <span class="nav-text">Informative Documents</span>
+<ul class="nav-list">
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../../2.2/explainer/Explainer.html">Explainer</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../../2.2/guidance/Guidance.html">Guidance for Implementers</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../../2.2/ux/UX_Recommendations.html">User Experience Guidance</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../../2.4/security/Security_Considerations.html">C2PA Security Considerations</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../../2.4/security/Harms_Modelling.html">C2PA Harms Modelling</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../../2.3/ai-ml/ai_ml.html">Guidance for Artificial Intelligence and Machine Learning</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../../2.4/music/guidance_applying_content_credential_music_assets.html">Guidance for Music Assets</a>
+  </li>
+</ul>
+  </li>
+  <li class="nav-item" data-depth="1">
+    <button class="nav-item-toggle"></button>
+    <span class="nav-text">Recommendations</span>
+<ul class="nav-list">
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../../2.4/identity/identity.html">Human and Organizational Identity Recommendation</a>
+  </li>
+</ul>
+  </li>
+</ul>
+  </li>
+</ul>
+  </nav>
+</div>
+<div class="nav-panel-explore" data-panel="explore">
+  <div class="context">
+    <span class="title">C2PA Specifications</span>
+    <span class="version">2.5</span>
+  </div>
+  <ul class="components">
+    <li class="component is-current">
+      <div class="title"><a href="../../2.5.1/index.html">C2PA Specifications</a></div>
+      <ul class="versions">
+        <li class="version is-latest">
+          <a href="../../2.5.1/index.html">2.5.1</a>
+        </li>
+        <li class="version is-current">
+          <a href="../index.html">2.5</a>
+        </li>
+        <li class="version">
+          <a href="../../2.4/index.html">2.4</a>
+        </li>
+        <li class="version">
+          <a href="../../2.3/index.html">2.3</a>
+        </li>
+        <li class="version">
+          <a href="../../2.2/index.html">2.2</a>
+        </li>
+        <li class="version">
+          <a href="../../2.1/index.html">2.1</a>
+        </li>
+        <li class="version">
+          <a href="../../2.0/index.html">2.0</a>
+        </li>
+        <li class="version">
+          <a href="../../1.4/index.html">1.4</a>
+        </li>
+        <li class="version">
+          <a href="../../1.3/index.html">1.3</a>
+        </li>
+        <li class="version">
+          <a href="../../1.2/index.html">1.2</a>
+        </li>
+        <li class="version">
+          <a href="../../1.1/index.html">1.1</a>
+        </li>
+        <li class="version">
+          <a href="../../1.0/index.html">1.0</a>
+        </li>
+      </ul>
+    </li>
+  </ul>
+</div>
+    </div>
+  </aside>
+</div>
+<main class="article">
+<div class="toolbar" role="navigation">
+<button class="nav-toggle"></button>
+  <a href="../../2.5.1/index.html" class="home-link"></a>
+<nav class="breadcrumbs" aria-label="breadcrumbs">
+  <ul>
+    <li><a href="../index.html">C2PA Specifications</a></li>
+    <li><a href="identification-of-content.html">Use of Content Credentials to identify synthetic and non-synthetic content</a></li>
+  </ul>
+</nav>
+<div class="page-versions">
+  <button class="version-menu-toggle" title="Show other versions of page">2.5</button>
+  <div class="version-menu">
+    <a class="version is-missing" href="../../2.5.1/index.html">2.5.1</a>
+    <a class="version is-current" href="identification-of-content.html">2.5</a>
+    <a class="version is-missing" href="../../2.4/index.html">2.4</a>
+    <a class="version is-missing" href="../../2.3/index.html">2.3</a>
+    <a class="version is-missing" href="../../2.2/index.html">2.2</a>
+    <a class="version is-missing" href="../../2.1/index.html">2.1</a>
+    <a class="version is-missing" href="../../2.0/index.html">2.0</a>
+    <a class="version is-missing" href="../../1.4/index.html">1.4</a>
+    <a class="version is-missing" href="../../1.3/index.html">1.3</a>
+    <a class="version is-missing" href="../../1.2/index.html">1.2</a>
+    <a class="version is-missing" href="../../1.1/index.html">1.1</a>
+    <a class="version is-missing" href="../../1.0/index.html">1.0</a>
+  </div>
+</div>
+</div>
+  <div class="content">
+<aside class="toc sidebar" data-title="Contents" data-levels="2">
+  <div class="toc-menu"></div>
+</aside>
+<article class="doc">
+<h1 class="page">Use of Content Credentials to identify synthetic and non-synthetic content</h1>
+<div id="toc" class="toc">
+<div id="toctitle">Table of Contents</div>
+<ul class="sectlevel1">
+<li><a href="#_abstract">1. Abstract</a></li>
+<li><a href="#_introduction">2. Introduction</a>
+<ul class="sectlevel2">
+<li><a href="#_background_and_motivation">2.1. Background and Motivation</a></li>
+<li><a href="#_scope_of_this_document">2.2. Scope of This Document</a></li>
+<li><a href="#_intended_audience">2.3. Intended Audience</a></li>
+<li><a href="#_normative_references">2.4. Normative References</a></li>
+</ul>
+</li>
+<li><a href="#_the_c2pa_provenance_model">3. The C2PA Provenance Model</a></li>
+<li><a href="#_generative_ai_labelling">4. Generative AI Labelling</a>
+<ul class="sectlevel2">
+<li><a href="#_standard_manifest_requirements">4.1. Standard Manifest Requirements</a></li>
+<li><a href="#dst-fields">4.2. The <code>digitalSourceType</code> Field</a></li>
+<li><a href="#_newly_generated_generative_ai_assets">4.3. Newly generated Generative AI Assets</a></li>
+<li><a href="#_generative_ai_modification_of_assets">4.4. Generative AI Modification of Assets</a></li>
+<li><a href="#_human_edits_on_a_generative_ai_asset">4.5. Human Edits on a Generative AI asset</a></li>
+<li><a href="#dst-ingredient">4.6. Use of <code>digitalSourceType</code> fields on Ingredient Assertions Without a Manifest</a></li>
+<li><a href="#c2pa-ai-disclosure">4.7. The <code>c2pa.ai-disclosure</code> Assertion</a></li>
+<li><a href="#_identifying_ai_modified_regions_using_regions_of_interest">4.8. Identifying AI-Modified Regions Using Regions of Interest</a></li>
+</ul>
+</li>
+<li><a href="#_capturing_the_ai_generation_recipe_using_inputto_ingredients">5. Capturing the AI Generation Recipe Using <code>inputTo</code> Ingredients</a>
+<ul class="sectlevel2">
+<li><a href="#_overview_2">5.1. Overview</a></li>
+<li><a href="#_representing_text_prompts_as_ingredients">5.2. Representing Text Prompts as Ingredients</a></li>
+<li><a href="#_representing_reference_images_as_ingredients">5.3. Representing Reference Images as Ingredients</a></li>
+<li><a href="#_representing_multiple_inputs_a_complete_recipe">5.4. Representing Multiple Inputs — A Complete Recipe</a></li>
+<li><a href="#_representing_non_media_inputs_inference_hyperparameters">5.5. Representing Non-Media Inputs — Inference Hyperparameters</a></li>
+<li><a href="#_training_data_references">5.6. Training Data References</a></li>
+</ul>
+</li>
+<li><a href="#_conclusion">6. Conclusion</a></li>
+<li><a href="#_abbreviations">Appendix A: Abbreviations</a></li>
+</ul>
+</div>
+<div id="preamble">
+<div class="sectionbody">
+<div class="exampleblock">
+<div class="content">
+<div class="imageblock text-center">
+<div class="content">
+<a class="image" href="https://creativecommons.org/licenses/by/4.0/"><img src="_images/CCby4.png" alt="Creative Commons License"></a>
+</div>
+</div>
+<div class="paragraph text-center">
+<p>This work is licensed under a <a href="https://creativecommons.org/licenses/by/4.0/">Creative Commons Attribution 4.0 International License</a>.</p>
+</div>
+</div>
+</div>
+<!-- toc disabled -->
+</div>
+</div>
+<div class="sect1">
+<h2 id="_abstract"><a class="anchor" href="#_abstract"></a>1. Abstract</h2>
+<div class="sectionbody">
+<div class="paragraph">
+<p>This white paper clarifies how use of C2PA&#8217;s Content Credentials can better ensure that end users, people who are consuming media assets, are better able to discern when those assets have been created or modified using generative AI. It does so by describing how the C2PA&#8217;s Technical Specification for Content Credentials may be used to establish tamper-evident, verifiable, machine-readable provenance labels for assets created or modified by Generative AI systems. The paper examines three key components:</p>
+</div>
+<div class="ulist">
+<ul>
+<li>
+<p>the manifest structures and assertion types relevant to AI-generated content, specifically the <code>c2pa.actions.v2</code> assertion and the <code>c2pa.ai-disclosure</code> assertion;</p>
+</li>
+<li>
+<p>the use of Regions of Interest (ROI) to locate AI-modified portions of an asset across image, document, audio, and video formats;</p>
+</li>
+<li>
+<p>the use of <code>inputTo</code> ingredient assertions to record the prompts and reference assets that constitute an AI generation recipe.</p>
+</li>
+</ul>
+</div>
+<div class="paragraph">
+<p>Guidance on an end-to-end labelling workflow is provided throughout, with worked examples drawn from multiple asset formats.</p>
+</div>
+<div class="admonitionblock important">
+<table>
+<tr>
+<td class="icon">
+<i class="fa icon-important" title="Important"></i>
+</td>
+<td class="content">
+<div class="paragraph">
+<p>Systems and products that utilize Generative AI technology vary from completely stand-alone environments to those where it is embedded into a traditional authoring environment. As such, the information available to the system about what it is starting with and how the edits are being applied, will vary significantly.  Accordingly, the following should be considered as some common scenarios and not necessary the only possible cases.  Developers should use the information here as guidance and not as normative requirements.</p>
+</div>
+</td>
+</tr>
+</table>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="_introduction"><a class="anchor" href="#_introduction"></a>2. Introduction</h2>
+<div class="sectionbody">
+<div class="sect2">
+<h3 id="_background_and_motivation"><a class="anchor" href="#_background_and_motivation"></a>2.1. Background and Motivation</h3>
+<div class="paragraph">
+<p>The rapid proliferation of Generative Artificial Intelligence (Generative AI) tools capable of producing photorealistic images, synthetic audio, and convincing video has created a critical requirement for interoperable mechanisms to declare and verify the provenance of digital media assets. Without such interoperable mechanisms, consumers and platforms are unable to reliably distinguish content captured by sensors from content synthesised by AI models — or to identify the extent to which a human-originated asset has subsequently been modified by AI-assisted post-processing.</p>
+</div>
+<div class="paragraph">
+<p>The <strong>C2PA Technical Specification for Content Credentials</strong> international standard addresses this challenge. It was developed by the Coalition for Content Provenance and Authenticity (C2PA) and defines a comprehensive framework for recording the provenance of digital assets through cryptographically signed manifests containing structured assertions. This enables an end-to-end, policy-driven labelling and verification ecosystem that is both human-readable and machine-actionable.</p>
+</div>
+</div>
+<div class="sect2">
+<h3 id="_scope_of_this_document"><a class="anchor" href="#_scope_of_this_document"></a>2.2. Scope of This Document</h3>
+<div class="paragraph">
+<p>This white paper covers the data structures and assertion types defined by version 2.5 of the C2PA specification for Content Credentials that are relevant to Generative AI content. It presents a suggested end-to-end implementation workflow for labelling assets that are created from scratch by Generative AI or modified using AI techniques, including guidance on using Regions of Interest (ROI) to record the extents of AI-applied modifications across various media formats.</p>
+</div>
+<div class="paragraph">
+<p>The paper also covers the use of <code>inputTo</code> ingredient assertions to capture the prompts, reference images, and other inputs that constitute an AI generation recipe, and illustrates all of these concepts with worked examples of manifests and assertions drawn from multiple asset formats.</p>
+</div>
+<div class="paragraph">
+<p>This document is informative in nature and refers to C2PA Technical Specification version 2.5. In all matters of conformance, the normative requirements of that specification take precedence.</p>
+</div>
+</div>
+<div class="sect2">
+<h3 id="_intended_audience"><a class="anchor" href="#_intended_audience"></a>2.3. Intended Audience</h3>
+<div class="paragraph">
+<p>This document is intended for:</p>
+</div>
+<div class="ulist">
+<ul>
+<li>
+<p>Developers and implementers of Generative AI tools who wish to integrate Content Credential generation into their workflows.</p>
+</li>
+<li>
+<p>Digital asset creators and publishers seeking to label their AI-generated or AI-modified content with verifiable provenance information.</p>
+</li>
+<li>
+<p>Platform operators and content distributors who want to verify the provenance of incoming assets, possibly to enforce policy decisions based on that provenance.</p>
+</li>
+</ul>
+</div>
+</div>
+<div class="sect2">
+<h3 id="_normative_references"><a class="anchor" href="#_normative_references"></a>2.4. Normative References</h3>
+<table class="tableblock frame-all grid-all stretch">
+<colgroup>
+<col style="width: 25%;">
+<col style="width: 75%;">
+</colgroup>
+<thead>
+<tr>
+<th class="tableblock halign-left valign-top">Identifier</th>
+<th class="tableblock halign-left valign-top">Document</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a href="https://spec.c2pa.org/specifications/specifications/2.5/specs/C2PA_Specification.html"><em>Content Credentials</em></a></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">C2PA Technical Specification (v2.5), Coalition for Content Provenance and Authenticity</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a href="https://cv.iptc.org/newscodes/digitalsourcetype/"><em>IPTC Digital Source Types</em></a></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">IPTC Digital Source Type NewsCodes</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a href="https://www.iso.org/standard/84635.html"><em>JUMBF</em></a></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">ISO 19566-5:2023, "Information technology — JPEG Universal Metadata Box Format (JUMBF)"</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a href="https://www.rfc-editor.org/rfc/rfc3161.html"><em>RFC 3161</em></a></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Adams, C. et al., "Internet X.509 PKI Time-Stamp Protocol (TSP)", RFC 3161, August 2001</p></td>
+</tr>
+</tbody>
+</table>
+<hr>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="_the_c2pa_provenance_model"><a class="anchor" href="#_the_c2pa_provenance_model"></a>3. The C2PA Provenance Model</h2>
+<div class="sectionbody">
+<div class="paragraph">
+<p>The C2PA Technical Specification defines a provenance model centred on three core artifacts [C2PA §2.3]:</p>
+</div>
+<div class="dlist">
+<dl>
+<dt class="hdlist1">Assertion</dt>
+<dd>
+<p>A data structure representing a statement — either created by the signer or gathered at claim generation time — concerning an asset. Assertions cover areas such as asset creation, edit actions, capture device details, bindings to content, and metadata.</p>
+</dd>
+<dt class="hdlist1">Claim</dt>
+<dd>
+<p>A digitally signed, tamper-evident data structure that references a set of assertions and the information necessary to represent the content binding [C2PA §2.3.3].</p>
+</dd>
+<dt class="hdlist1">Claim Signature</dt>
+<dd>
+<p>The digital signature on the claim created using the private key owned by a signer [C2PA §2.3.4].</p>
+</dd>
+</dl>
+</div>
+<div class="paragraph">
+<p>These artifacts are combined into a <strong>C2PA Manifest</strong> and stored within a <strong>C2PA Manifest Store</strong>, which in non-technical usage is referred to as a <strong>Content Credential</strong> [C2PA §2.3.7].</p>
+</div>
+<div class="imageblock kroki">
+<div class="content">
+<img src="https://kroki.io/plantuml/svg/eNplkMFqg0AQhu_7FEPuWkjvBZUkaiiEpkcvU93ogM7K7iSXUuhD9An7JNXVBoOnbxj--eefEdODGPgwIqaDiqwuhQwrNRbIdathk2xPEbwi00U7gbMYqwtODItmgcTqaiBh6zaADiIlptbSaAufCmBhEw3ON3038ur4UZJxPdjR6PsgS9TXMlDknLZjzCmMl-weErdInW_vV204U80o13nusBSU2x7DBl0TVihYcIq2gpi4Iq69Ol2p0f_LhbdtwZGv4R5v-ki2mqH7meHtuWDi_irvBn6_f-BkTdcLPMGbvkDWYT2lzNd7KajIla1x_5cclYogCF6Gp05MVOy5m7mfeVA7z3RmNjOfeVQ5hOE4_wfxe6ze" alt="C2PA Manifest Store Structure (derived from C2PA §11.5)">
+</div>
+<div class="title">Figure 1. C2PA Manifest Store Structure (derived from C2PA §11.5)</div>
+</div>
+<div class="paragraph">
+<p>The Manifest Store is serialised using the <strong>JPEG Universal Metadata Box Format (JUMBF)</strong> [C2PA §11.5], which provides a hierarchical, referenceable, typed container format which can be embedded within numerous asset file formats including JPEG, PDF, video and audio containers.  Additionally, the Manifest Store can be stored as a detached "sidecar file", which can be stored alongside the asset, in the cloud, on a blockchain or wherever desired.  This allows for use with asset formats that do not support embedding or where embedding is not desired.</p>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="_generative_ai_labelling"><a class="anchor" href="#_generative_ai_labelling"></a>4. Generative AI Labelling</h2>
+<div class="sectionbody">
+<div class="sect2">
+<h3 id="_standard_manifest_requirements"><a class="anchor" href="#_standard_manifest_requirements"></a>4.1. Standard Manifest Requirements</h3>
+<div class="paragraph">
+<p>The primary unit of provenance in C2PA is the <strong>Standard Manifest</strong> [C2PA §11.3.2]. Every standard manifest shall contain exactly one hard binding (to content) assertion; <code>c2pa.hash.data</code>, <code>c2pa.hash.boxes</code>, or one of the other supported options - selected according to asset type [C2PA §11.3.2]. It shall include either a <code>c2pa.created</code> or <code>c2pa.opened</code> action (known as an inception action) in its actions assertion [C2PA §14.10.1.2].</p>
+</div>
+<div class="admonitionblock note">
+<table>
+<tr>
+<td class="icon">
+<i class="fa icon-note" title="Note"></i>
+</td>
+<td class="content">
+An inception action is the first action in the set of actions assertions in a C2PA Manifest, representing how this asset "came into existence".
+</td>
+</tr>
+</table>
+</div>
+</div>
+<div class="sect2">
+<h3 id="dst-fields"><a class="anchor" href="#dst-fields"></a>4.2. The <code>digitalSourceType</code> Field</h3>
+<div class="paragraph">
+<p>The <code>digitalSourceType</code> field on an action is the primary machine-readable signal for classifying AI-generated content [C2PA §16.4.1.4.5]. Additionally, there are use cases where the <code>digitalSourceType</code> field will be present on an ingredient assertion, as described in <a href="#dst-ingredient">Section 4.6, &#8220;Use of <code>digitalSourceType</code> fields on Ingredient Assertions Without a Manifest&#8221;</a>.</p>
+</div>
+<div class="paragraph">
+<p>For Generative AI content, the following values are normatively applicable:</p>
+</div>
+<table class="tableblock frame-all grid-all stretch">
+<caption class="title">Table 1. IPTC <code>digitalSourceType</code> Values for Generative AI Content (C2PA §16.4.1.4.5)</caption>
+<colgroup>
+<col style="width: 33.3333%;">
+<col style="width: 66.6667%;">
+</colgroup>
+<thead>
+<tr>
+<th class="tableblock halign-left valign-top">URI</th>
+<th class="tableblock halign-left valign-top">Interpretation</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>http://cv.iptc.org/newscodes/digitalsourcetype/trainedAlgorithmicMedia</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">The asset was created entirely by a trained AI/ML model without the direct use of pre-existing media assets as primary inputs. This is the canonical value for pure Generative AI output.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>http://cv.iptc.org/newscodes/digitalsourcetype/compositeWithTrainedAlgorithmicMedia</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">The asset has undergone augmentation, correction or enhancement using a Generative AI model (e.g., a human-originated photograph combined with AI-generated imagery).</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>http://cv.iptc.org/newscodes/digitalsourcetype/compositeSynthetic</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">The asset is a mix or composite of several elements, at least one of which is Generative AI.</p></td>
+</tr>
+</tbody>
+</table>
+<div class="paragraph">
+<p>When identifying content produced by a human, the <code><a href="http://cv.iptc.org/newscodes/digitalsourcetype/humanEdits" class="bare">http://cv.iptc.org/newscodes/digitalsourcetype/humanEdits</a></code> value is used.</p>
+</div>
+</div>
+<div class="sect2">
+<h3 id="_newly_generated_generative_ai_assets"><a class="anchor" href="#_newly_generated_generative_ai_assets"></a>4.3. Newly generated Generative AI Assets</h3>
+<div class="paragraph">
+<p>For a newly generated Generative AI asset, the appropriate inception action is <code>c2pa.created</code>.</p>
+</div>
+<div class="admonitionblock note">
+<table>
+<tr>
+<td class="icon">
+<i class="fa icon-note" title="Note"></i>
+</td>
+<td class="content">
+Newly generated means that the system is creating something completely new, ala "File&#8594;New" in an interactive authoring tool or a "Text&#8594;Image" in an AI system.
+</td>
+</tr>
+</table>
+</div>
+<div class="paragraph">
+<p>A standard manifest for such a newly generated Generative AI asset shall contain, at minimum:</p>
+</div>
+<div class="paragraph">
+<p>A <code>c2pa.created</code> action specifying:
+. The creation timestamp in the <code>when</code> field [C2PA §16.4.1.4.3].
+. The <code>softwareAgent</code> identifying the Generative AI tool or system [C2PA §16.4.1.4.4].
+. One of the <code>digitalSourceType</code> values from the IPTC vocabulary that signal the use of Generative AI [C2PA §16.4.1.4.5], listed in <a href="#dst-fields">Section 4.2, &#8220;The <code>digitalSourceType</code> Field&#8221;</a>.</p>
+</div>
+<div class="paragraph">
+<p>C2PA 2.5 requires the <code>allActionsIncluded</code> boolean on each <code>c2pa.actions.v2</code> assertion [C2PA §16.4.1.3]. Set it to <code>true</code> only when all actions performed on the asset are described in the actions assertion(s); otherwise set it to <code>false</code>. An omitted field in older credentials is interpreted as allowing unrecorded actions. The complete actions assertions below assume that all actions for the illustrated operation have been recorded; this does not assert completeness of an ingredient&#8217;s earlier history.</p>
+</div>
+<div class="admonitionblock note">
+<table>
+<tr>
+<td class="icon">
+<i class="fa icon-note" title="Note"></i>
+</td>
+<td class="content">
+If additional information is required, consider using custom-named fields in the <code>parameters</code>, e.g., <code>com.fabrikam.assetId</code>.
+</td>
+</tr>
+</table>
+</div>
+<div class="paragraph">
+<p>A <a href="https://spec.c2pa.org/specifications/specifications/2.5/crJSON/crjson-format.html">crJSON-based</a> example of such an assertion is provided in <a href="#c2pa-created-example"><code>c2pa.actions.v2</code> Assertion for a Purely AI-Generated Asset</a>.</p>
+</div>
+<div class="admonitionblock note">
+<table>
+<tr>
+<td class="icon">
+<i class="fa icon-note" title="Note"></i>
+</td>
+<td class="content">
+The JSON examples show assertion data or excerpts of an assertion store, not complete signed manifests. Hash values are illustrative placeholders in crJSON byte-string notation (<code>b64'&lt;base64&gt;'</code>); a generator must calculate the actual hashes of the referenced boxes. Referenced ingredients and other assertions must also be supplied when constructing a manifest.
+</td>
+</tr>
+</table>
+</div>
+<div id="c2pa-created-example" class="listingblock">
+<div class="title"><code>c2pa.actions.v2</code> Assertion for a Purely AI-Generated Asset</div>
+<div class="content">
+<pre class="highlightjs highlight"><code class="language-json hljs" data-lang="json">{
+  "c2pa.actions.v2": {
+    "actions": [
+      {
+        "action": "c2pa.created",
+        "when": "2026-03-15T14:30:00Z",
+        "softwareAgent": {
+          "name": "Fabrikam Text2Image",
+          "version": "3.5"
+        },
+        "digitalSourceType": "http://cv.iptc.org/newscodes/digitalsourcetype/trainedAlgorithmicMedia"
+      }
+    ],
+    "allActionsIncluded": true
+  }
+}</code></pre>
+</div>
+</div>
+<div class="paragraph">
+<p>A claim generator can provide additional information about the model(s) used as part of the AI generation process by including a <code>c2pa.ai-disclosure</code> assertion and referencing it from the <code>relatedAssertions</code> field of the <code>c2pa.created</code> action, as described in <a href="#c2pa-ai-disclosure">Section 4.7, &#8220;The <code>c2pa.ai-disclosure</code> Assertion&#8221;</a>. An example can be found <a href="#c2pa-created-with-disclosure-example">here</a></p>
+</div>
+<div id="c2pa-created-with-disclosure-example" class="listingblock">
+<div class="title"><code>c2pa.actions.v2</code> Assertion for a Purely AI-Generated Asset with <code>c2pa.ai-disclosure</code> Reference</div>
+<div class="content">
+<pre class="highlightjs highlight"><code class="language-json hljs" data-lang="json">{
+  "c2pa.actions.v2": {
+    "actions": [
+      {
+        "action": "c2pa.created",
+        "when": "2026-03-15T14:30:00Z",
+        "softwareAgent": {
+          "name": "Fabrikam AI",
+          "version": "2.0"
+        },
+        "digitalSourceType": "http://cv.iptc.org/newscodes/digitalsourcetype/trainedAlgorithmicMedia",
+        "parameters": {
+          "relatedAssertions": [
+            {
+              "url": "self#jumbf=c2pa.assertions/c2pa.ai-disclosure",
+              "hash": "b64'&lt;base64&gt;'"
+            }
+          ]
+        }
+      }
+    ],
+    "allActionsIncluded": true
+  },
+  "c2pa.ai-disclosure": {
+    "modelType": "c2pa.types.model",
+    "modelName": "Fabrikam AI 2.0",
+    "modelIdentifier": "https://fabrikam.example/models/fabrikam-ai-2.0"
+  }
+}</code></pre>
+</div>
+</div>
+</div>
+<div class="sect2">
+<h3 id="_generative_ai_modification_of_assets"><a class="anchor" href="#_generative_ai_modification_of_assets"></a>4.4. Generative AI Modification of Assets</h3>
+<div class="paragraph">
+<p>For an asset (whether human-created or from Generative AI) that was subsequently modified using Generative AI, the appropriate inception action for the manifest covering the modification is <code>c2pa.opened</code>, followed by one or more additional actions such as <code>c2pa.edited</code>, <code>c2pa.placed</code> or other applicable action types. At least one of those subsequent actions or associated ingredients shall have the <code>digitalSourceType</code> field that is populated according to the IPTC vocabulary, as described in <a href="#dst-fields">Section 4.2, &#8220;The <code>digitalSourceType</code> Field&#8221;</a>, along with the other fields (<code>when</code> &amp; <code>softwareAgent</code>) described in the previous section.</p>
+</div>
+<div class="paragraph">
+<p>For an asset that has undergone modifications, the manifest associated with the modification shall begin with a <code>c2pa.opened</code> action referencing the parent ingredient (<code>parentOf</code>), followed by one or more additional actions describing the changes.</p>
+</div>
+<div class="paragraph">
+<p>A crJSON example of an actions assertion representing starting with an existing asset and then modifying it with Generative AI is provided in <a href="#c2pa-edited-example"><code>c2pa.actions.v2</code> Assertion for an Asset Modified by Generative AI</a>.</p>
+</div>
+<div id="c2pa-edited-example" class="listingblock">
+<div class="title"><code>c2pa.actions.v2</code> Assertion for an Asset Modified by Generative AI</div>
+<div class="content">
+<pre class="highlightjs highlight"><code class="language-json hljs" data-lang="json">{
+  "actions": [
+    {
+      "action": "c2pa.opened",
+      "parameters": {
+        "ingredients": [
+          {
+            "url": "self#jumbf=c2pa.assertions/c2pa.ingredient.v3",
+            "hash": "b64'&lt;base64&gt;'"
+          }
+        ]
+      }
+    },
+    {
+      "action": "c2pa.enhanced",
+      "when": "2026-04-01T10:00:00Z",
+      "softwareAgent": {
+        "name": "Fabrikam AI",
+        "version": "2.0"
+      },
+      "digitalSourceType": "http://cv.iptc.org/newscodes/digitalsourcetype/compositeWithTrainedAlgorithmicMedia"
+    }
+  ],
+  "allActionsIncluded": true
+}</code></pre>
+</div>
+</div>
+<div class="paragraph">
+<p>A claim generator can provide additional information about the model(s) used as part of the AI generation process by including a <code>c2pa.ai-disclosure</code> assertion and referencing it from the <code>relatedAssertions</code> field of the specified action(s), as described in <a href="#c2pa-ai-disclosure">Section 4.7, &#8220;The <code>c2pa.ai-disclosure</code> Assertion&#8221;</a>.</p>
+</div>
+<div class="paragraph">
+<p>In the case where the Generative AI content is added indirectly, such as the placement/addition of a Generative AI-based asset, that would be represented through the use of a <code>c2pa.placed</code> action and its associated <code>componentOf</code> ingredient.  A crJSON example can be found at <a href="#c2pa-placed-example"><code>c2pa.actions.v2</code> Assertion for an Asset with a placed Generative AI</a>.</p>
+</div>
+<div id="c2pa-placed-example" class="listingblock">
+<div class="title"><code>c2pa.actions.v2</code> Assertion for an Asset with a placed Generative AI</div>
+<div class="content">
+<pre class="highlightjs highlight"><code class="language-json hljs" data-lang="json">{
+  "actions": [
+    {
+      "action": "c2pa.opened",
+      "parameters": {
+        "ingredients": [
+          {
+            "url": "self#jumbf=c2pa.assertions/c2pa.ingredient.v3",
+            "hash": "b64'&lt;base64&gt;'"
+          }
+        ]
+      }
+    },
+    {
+      "action": "c2pa.placed",
+      "when": "2026-04-01T10:00:00Z",
+      "softwareAgent": {
+        "name": "Fabrikam Editor",
+        "version": "2.0"
+      },
+      "parameters": {
+        "ingredients": [
+          {
+            "url": "self#jumbf=c2pa.assertions/c2pa.ingredient.v3__1",
+            "hash": "b64'&lt;base64&gt;'"
+          }
+        ]
+      },
+      "digitalSourceType": "http://cv.iptc.org/newscodes/digitalsourcetype/trainedAlgorithmicMedia"
+    }
+  ],
+  "allActionsIncluded": true
+}</code></pre>
+</div>
+</div>
+<div class="paragraph">
+<p>In the example at <a href="#c2pa-placed-example"><code>c2pa.actions.v2</code> Assertion for an Asset with a placed Generative AI</a>, the ingredient doesn&#8217;t have an associated Manifest, and so it uses the approach documented at <a href="#dst-ingredient">Section 4.6, &#8220;Use of <code>digitalSourceType</code> fields on Ingredient Assertions Without a Manifest&#8221;</a>.  Most commonly, the asset will have an associated Manifest which will be referenced from the <code>activeManifest</code> field of the ingredient assertion. The action references that ingredient through <code>parameters.ingredients</code>.</p>
+</div>
+</div>
+<div class="sect2">
+<h3 id="_human_edits_on_a_generative_ai_asset"><a class="anchor" href="#_human_edits_on_a_generative_ai_asset"></a>4.5. Human Edits on a Generative AI asset</h3>
+<div class="paragraph">
+<p>Another use case is where the asset was originally created by Generative AI system and is subsequently modified by a human, utilize the <code>humanEdits</code> source type [C2PA §16.4.1.4.5].</p>
+</div>
+<div class="paragraph">
+<p>An example of such a manifest is provided in <a href="#c2pa-opened-edited-example"><code>c2pa.actions.v2</code> Assertion for an Asset Created by Generative AI and Subsequently Modified by a Human</a>.</p>
+</div>
+<div id="c2pa-opened-edited-example" class="listingblock">
+<div class="title"><code>c2pa.actions.v2</code> Assertion for an Asset Created by Generative AI and Subsequently Modified by a Human</div>
+<div class="content">
+<pre class="highlightjs highlight"><code class="language-json hljs" data-lang="json">{
+  "actions": [
+    {
+      "action": "c2pa.opened",
+      "when": "2026-04-01T10:00:00Z",
+      "softwareAgent": {
+        "name": "Fabrikam Studio",
+        "version": "3.1.0"
+      },
+      "parameters": {
+        "ingredients": [
+          {
+            "url": "self#jumbf=c2pa.assertions/c2pa.ingredient.v3",
+            "alg": "sha256",
+            "hash": "b64'&lt;base64&gt;'"
+          }
+        ]
+      }
+    },
+    {
+      "action": "c2pa.edited",
+      "when": "2026-04-01T10:01:30Z",
+      "softwareAgent": {
+        "name": "Fabrikam Studio",
+        "version": "3.1.0"
+      },
+      "digitalSourceType": "http://cv.iptc.org/newscodes/digitalsourcetype/humanEdits"
+    }
+  ],
+  "allActionsIncluded": true
+}</code></pre>
+</div>
+</div>
+</div>
+<div class="sect2">
+<h3 id="dst-ingredient"><a class="anchor" href="#dst-ingredient"></a>4.6. Use of <code>digitalSourceType</code> fields on Ingredient Assertions Without a Manifest</h3>
+<div class="paragraph">
+<p>A significant use case arises when an ingredient asset does not carry its own C2PA Manifest. In this situation the claim generator is unable to include an <code>activeManifest</code> reference in the ingredient assertion.  However if the claim generator knows that it is a generative image, such as in the case where the claim generator invoked the Generative AI tool to produce the asset but did not receive a manifest from that tool, it may still wish to label the ingredient as generative. Another possible scenario is where a Claim Generator is pruning, optimizing or summarizing a branch of the provenance graph, and needs to express key AI labelling information about what happened inside that branch.</p>
+</div>
+<div class="paragraph">
+<p>The <code>c2pa.ingredient.v3</code> schema accommodates these uses cases through an optional <code>digitalSourceType</code> field on the ingredient assertion itself [C2PA §16.5.6] as shown in <a href="#c2pa-ingredient-dst-example">Ingredient Assertion with <code>digitalSourceType</code> for an asset w/o provenance (C2PA §16.5.6)</a>.</p>
+</div>
+<div id="c2pa-ingredient-dst-example" class="listingblock">
+<div class="title">Ingredient Assertion with <code>digitalSourceType</code> for an asset w/o provenance (C2PA §16.5.6)</div>
+<div class="content">
+<pre class="highlightjs highlight"><code class="language-json hljs" data-lang="json">{
+  "dc:title": "Generative Background Photo",
+  "dc:format": "image/jpeg",
+  "relationship": "componentOf",
+  "digitalSourceType": "http://cv.iptc.org/newscodes/digitalsourcetype/trainedAlgorithmicMedia",
+  "metadata": {
+    "dateTime": "2025-10-01T12:00:00Z"
+  },
+  "description": "Generative image, without a Content Credential, used as background layer; source type declared by the claim signer as generative AI."
+}</code></pre>
+</div>
+</div>
+<div class="admonitionblock note">
+<table>
+<tr>
+<td class="icon">
+<i class="fa icon-note" title="Note"></i>
+</td>
+<td class="content">
+<div class="paragraph">
+<p>The <code>digitalSourceType</code> field on an ingredient assertion cannot be combined with an <code>activeManifest</code> field — the presence of both constitutes a validation failure [C2PA §14.11.3.2]. Its purpose is specifically to characterise ingredients that lack their own provenance record, preserving the descriptive integrity of the overall provenance chain. This mechanism is particularly relevant in Generative AI workflows where a model may incorporate style-reference assets or training exemplars that predate this ecosystem.</p>
+</div>
+</td>
+</tr>
+</table>
+</div>
+<div class="paragraph">
+<p>To incorporate a date-time value onto an ingredient assertion, the <code>dateTime</code> field of the ingredient assertion&#8217;s <code>metadata</code> field can be used.</p>
+</div>
+</div>
+<div class="sect2">
+<h3 id="c2pa-ai-disclosure"><a class="anchor" href="#c2pa-ai-disclosure"></a>4.7. The <code>c2pa.ai-disclosure</code> Assertion</h3>
+<div class="paragraph">
+<p>C2PA §16.8.2 introduces a dedicated <strong>AI Disclosure assertion</strong> (<code>c2pa.ai-disclosure</code>) to provide machine-readable transparency information beyond that carried by <code>digitalSourceType</code>. This assertion provides three critical provenance primitives not previously captured in the ecosystem [C2PA §16.8.2.3]:</p>
+</div>
+<div class="ulist">
+<ul>
+<li>
+<p><strong>Model provenance</strong> — full disclosure of the AI model(s) used.</p>
+</li>
+<li>
+<p><strong>Scientific routing metadata</strong> — content domain characterisation using the <a href="https://arxiv.org/">arXiv</a> taxonomy.</p>
+</li>
+<li>
+<p><strong>Human oversight level</strong> — a structured signal of the degree of human involvement in the generation pipeline.</p>
+</li>
+</ul>
+</div>
+<div class="paragraph">
+<p>The <code>modelType</code> field is mandatory; all other fields are optional but should be populated where information is available [C2PA §16.8.2.2]:</p>
+</div>
+<div class="listingblock">
+<div class="title"><code>c2pa.ai-disclosure</code> Assertion (schema from C2PA §16.8.2.4)</div>
+<div class="content">
+<pre class="highlightjs highlight"><code class="language-json hljs" data-lang="json">{
+  "modelType": "c2pa.types.model.huggingface.transformers",
+  "modelName": "ExampleDiffusion v4",
+  "modelIdentifier": "https://example.org/models/examplediffusion-v4",
+  "contentProfile": {
+    "humanOversightLevel": "prompt_guided"
+  },
+  "scientificDomain": [
+    "cs.AI",
+    "cs.CV"
+  ]
+}</code></pre>
+</div>
+</div>
+<div class="paragraph">
+<p>A <code>c2pa.ai-disclosure</code> assertion does not stand on its own. When it describes the model used to create or modify the current asset, reference it from the <code>relatedAssertions</code> field in the <code>parameters</code> of the relevant action, as shown in <a href="#c2pa-ai-disclosure-related-example">Relating a <code>c2pa.ai-disclosure</code> Assertion to an Action Assertion</a>. When the disclosure is about an ingredient rather than the current asset (for example, an AI-generated ingredient from a tool that did not produce a C2PA Manifest), label it <code>c2pa.ai-disclosure.ingredient</code> and reference it from the ingredient assertion&#8217;s <code>relatedAssertions</code> field [C2PA §16.5.11]. An ingredient&#8217;s <code>relatedAssertions</code> may only reference assertions whose labels end in <code>.ingredient</code> [C2PA §14.11.3.2], so the plain <code>c2pa.ai-disclosure</code> label cannot be used there.</p>
+</div>
+<div id="c2pa-ai-disclosure-related-example" class="listingblock">
+<div class="title">Relating a <code>c2pa.ai-disclosure</code> Assertion to an Action Assertion</div>
+<div class="content">
+<pre class="highlightjs highlight"><code class="language-json hljs" data-lang="json">{
+  "action": "c2pa.created",
+  "description": "Created by Fabrikam Generative AI.",
+  "digitalSourceType": "http://cv.iptc.org/newscodes/digitalsourcetype/trainedAlgorithmicMedia",
+  "parameters": {
+    "relatedAssertions": [
+      {
+        "url": "self#jumbf=c2pa.assertions/c2pa.ai-disclosure",
+        "hash": "b64'&lt;base64&gt;'"
+      }
+    ]
+  }
+}</code></pre>
+</div>
+</div>
+</div>
+<div class="sect2">
+<h3 id="_identifying_ai_modified_regions_using_regions_of_interest"><a class="anchor" href="#_identifying_ai_modified_regions_using_regions_of_interest"></a>4.8. Identifying AI-Modified Regions Using Regions of Interest</h3>
+<div class="sect3">
+<h4 id="_overview"><a class="anchor" href="#_overview"></a>4.8.1. Overview</h4>
+<div class="paragraph">
+<p>When Generative AI is applied not to the whole asset but to a specific portion of it — for example, AI modification of a face in an image, AI-generated paragraphs inserted into a document, or AI enhancement of a segment of audio — it is both possible and recommended to record the precise extent of that modification. C2PA §16.4.1.4.7 provides for this through the <strong><code>changes</code> field</strong> of an action, whose value is an array of <code>region-map</code> objects as defined in C2PA §16.9.2.</p>
+</div>
+<div class="paragraph">
+<p>Some content authoring and editing tools do not operate within clearly defined regions, so precise region data cannot always be recorded. In such cases, the <code>changes</code> field may be omitted without invalidating the provenance record.</p>
+</div>
+<div class="admonitionblock note">
+<table>
+<tr>
+<td class="icon">
+<i class="fa icon-note" title="Note"></i>
+</td>
+<td class="content">
+Regions of Interest are not just for identifying AI-generated content; they can be used to specify the scope of any action or assertion that applies to a sub-region of an asset. However, they are particularly valuable for AI provenance as they enable precise labelling of which parts of an asset were modified by AI or a human.
+</td>
+</tr>
+</table>
+</div>
+<div class="paragraph">
+<p>The region of interest mechanism supports five range types that may be combined within a single region definition [C2PA §16.9.2.2.1]:</p>
+</div>
+<table class="tableblock frame-all grid-all stretch">
+<caption class="title">Table 2. Region of Interest Range Types (C2PA §16.9.2.2)</caption>
+<colgroup>
+<col style="width: 25%;">
+<col style="width: 75%;">
+</colgroup>
+<thead>
+<tr>
+<th class="tableblock halign-left valign-top">Range Type</th>
+<th class="tableblock halign-left valign-top">Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>spatial</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">A physical area of the asset described by a shape (rectangle, circle, or polygon) in pixel or percentage coordinates [C2PA §16.9.2.2.2].</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>temporal</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">A time period described using Normal Play Time (NPT, per RFC 7826) or wall-clock timestamps [C2PA §16.9.2.2.3].</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>frame</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">A range of frames or pages identified by ordinal number, suitable for documents and animations [C2PA §16.9.2.2.4].</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>textual</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">A range of content identified by W3C Web Annotation fragment selectors, supporting structured document formats [C2PA §16.9.2.2.5].</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>identified</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">A media track or other discrete item identified through an <code>item</code> object [C2PA §16.9.2.2.6].</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<div class="sect3">
+<h4 id="_use_in_action_assertions"><a class="anchor" href="#_use_in_action_assertions"></a>4.8.2. Use in Action Assertions</h4>
+<div class="paragraph">
+<p>The <code>changes</code> field should be included on an action whenever the action was specific to only a portion of the asset and the authoring tool can record precise region data. For Generative AI modification, this allows a manifest consumer to present a precise spatial, temporal, or textual overlay indicating which regions of an asset were AI-generated or AI-modified.</p>
+</div>
+<div class="paragraph">
+<p>The <code>regionOfInterest</code> field in assertion metadata [C2PA §16.9.1.5] additionally enables any assertion — not only an action — to be associated with a region. When an ingredient assertion is relevant only to a specific sub-region of the ingredient asset, the ingredient assertion&#8217;s metadata should include a <code>regionOfInterest</code> field specifying that sub-region [C2PA §16.5.14].</p>
+</div>
+</div>
+<div class="sect3">
+<h4 id="_examples"><a class="anchor" href="#_examples"></a>4.8.3. Examples</h4>
+<div class="sect4">
+<h5 id="_example_jpeg_image_rectangular_spatial_region"><a class="anchor" href="#_example_jpeg_image_rectangular_spatial_region"></a>4.8.3.1. Example: JPEG Image — Rectangular Spatial Region</h5>
+<div class="paragraph">
+<p>A common Generative AI use case is the replacement of a region of interest within an image, such as removing unwanted content. The following example records a <code>c2pa.edited</code> action with a rectangular spatial region of interest in pixel coordinates describing the area where AI modifications were applied:</p>
+</div>
+<div class="listingblock">
+<div class="title">Spatial Region of Interest for AI modification of a JPEG Image</div>
+<div class="content">
+<pre class="highlightjs highlight"><code class="language-json hljs" data-lang="json">{
+  "actions": [
+    {
+      "action": "c2pa.opened",
+      "when": "2025-04-01T10:00:00Z",
+      "softwareAgent": {
+        "name": "ExampleGenAI Studio",
+        "version": "3.1.0"
+      },
+      "parameters": {
+        "ingredients": [
+          {
+            "url": "self#jumbf=c2pa.assertions/c2pa.ingredient.v3",
+            "alg": "sha256",
+            "hash": "b64'&lt;base64&gt;'"
+          }
+        ]
+      }
+    },
+    {
+      "action": "c2pa.edited",
+      "when": "2025-04-01T10:01:30Z",
+      "softwareAgent": {
+        "name": "ExampleGenAI Studio",
+        "version": "3.1.0"
+      },
+      "digitalSourceType": "http://cv.iptc.org/newscodes/digitalsourcetype/compositeWithTrainedAlgorithmicMedia",
+      "changes": [
+        {
+          "region": [
+            {
+              "type": "spatial",
+              "shape": {
+                "type": "rectangle",
+                "unit": "pixel",
+                "origin": {
+                  "x": 320.0,
+                  "y": 85.0
+                },
+                "width": 415.0,
+                "height": 390.0
+              }
+            }
+          ],
+          "name": "AI-Modified Region",
+          "identifier": "modified-region-001",
+          "description": "Region modified using generative AI to remove unwanted content; original content was a tree that was removed from the background."
+        }
+      ]
+    }
+  ],
+  "allActionsIncluded": true
+}</code></pre>
+</div>
+</div>
+<div class="paragraph">
+<p>A validator or display application can use the spatial region data to overlay a visible indicator on the image at coordinates <code>(320, 85)</code> with dimensions <code>415 x 390</code> pixels, clearly signalling to users that this area was AI-generated.</p>
+</div>
+</div>
+<div class="sect4">
+<h5 id="_example_png_image_polygon_region_ai_object_placement"><a class="anchor" href="#_example_png_image_polygon_region_ai_object_placement"></a>4.8.3.2. Example: PNG Image — Polygon Region (AI Object Placement)</h5>
+<div class="paragraph">
+<p>Where the AI-generated region is not rectangular, a polygon may be more appropriate. The following example records an AI-generated object placed within an irregularly shaped region of a PNG image:</p>
+</div>
+<div class="listingblock">
+<div class="title">Polygon Spatial Region for AI-Generated Object Placement in a PNG Image</div>
+<div class="content">
+<pre class="highlightjs highlight"><code class="language-json hljs" data-lang="json">{
+  "region": [
+    {
+      "type": "spatial",
+      "shape": {
+        "type": "polygon",
+        "unit": "percent",
+        "origin": {
+          "x": 42.0,
+          "y": 18.0
+        },
+        "vertices": [
+          {
+            "x": 67.0,
+            "y": 15.0
+          },
+          {
+            "x": 78.0,
+            "y": 44.0
+          },
+          {
+            "x": 63.0,
+            "y": 61.0
+          },
+          {
+            "x": 38.0,
+            "y": 55.0
+          }
+        ]
+      }
+    }
+  ],
+  "name": "AI-Generated Vehicle",
+  "description": "Vehicle in foreground generated by AI and composited into scene"
+}</code></pre>
+</div>
+</div>
+<div class="admonitionblock note">
+<table>
+<tr>
+<td class="icon">
+<i class="fa icon-note" title="Note"></i>
+</td>
+<td class="content">
+Using <code>"unit": "percent"</code> makes the region definition resolution-independent, which is preferable where the asset may be re-encoded or scaled downstream.
+</td>
+</tr>
+</table>
+</div>
+</div>
+<div class="sect4">
+<h5 id="_example_pdf_document_tagged_pdf_textual_region"><a class="anchor" href="#_example_pdf_document_tagged_pdf_textual_region"></a>4.8.3.3. Example: PDF Document — Tagged PDF Textual Region</h5>
+<div class="paragraph">
+<p>In a PDF document, Generative AI may be used to generate or revise specific paragraphs or sections. For <strong>tagged PDFs</strong>, where the document structure tree is present, textual regions are identified using W3C fragment selector paths into the tag tree [C2PA §16.9.2.2.5, §16.9.2.4]:</p>
+</div>
+<div class="listingblock">
+<div class="title">Editing Action Excerpt with a Textual Region of Interest for an AI-Written Section in a Tagged PDF</div>
+<div class="content">
+<pre class="highlightjs highlight"><code class="language-json hljs" data-lang="json">{
+  "action": "c2pa.edited",
+  "when": "2025-04-02T09:15:00Z",
+  "softwareAgent": {
+    "name": "ExampleAI Writer",
+    "version": "1.5.0"
+  },
+  "digitalSourceType": "http://cv.iptc.org/newscodes/digitalsourcetype/compositeWithTrainedAlgorithmicMedia",
+  "changes": [
+    {
+      "region": [
+        {
+          "type": "textual",
+          "text": {
+            "selectors": [
+              {
+                "selector": {
+                  "fragment": "path=/Document/Sect[1]/P[3]"
+                },
+                "end": {
+                  "fragment": "path=/Document/Sect[1]/P[5]"
+                }
+              }
+            ]
+          }
+        }
+      ],
+      "name": "AI-Generated Executive Summary",
+      "description": "Paragraphs 3 to 5 of Section 1 were generated by an AI writing assistant"
+    }
+  ]
+}</code></pre>
+</div>
+</div>
+<div class="paragraph">
+<p>The selector pair <code>path=/Document/Sect[1]/P[3]</code> (start) to <code>path=/Document/Sect[1]/P[5]</code> (end) addresses paragraphs 3 through 5 of the first section as represented in the PDF tag tree.</p>
+</div>
+</div>
+<div class="sect4">
+<h5 id="_example_pdf_document_non_tagged_pdf_page_and_rectangle"><a class="anchor" href="#_example_pdf_document_non_tagged_pdf_page_and_rectangle"></a>4.8.3.4. Example: PDF Document — Non-Tagged PDF (Page and Rectangle)</h5>
+<div class="paragraph">
+<p>For <strong>non-tagged PDFs</strong>, where no structure tree is available, the textual region may be expressed using a W3C fragment selector consisting of the page number and rectangle specification [C2PA §16.9.2.4]:</p>
+</div>
+<div class="listingblock">
+<div class="title">Textual Region in a Non-Tagged PDF Using Page and Rectangle (C2PA §16.9.2.4)</div>
+<div class="content">
+<pre class="highlightjs highlight"><code class="language-json hljs" data-lang="json">{
+  "region": [
+    {
+      "type": "textual",
+      "text": {
+        "selectors": [
+          {
+            "selector": {
+              "fragment": "page=3,rect=72,600,540,750"
+            }
+          }
+        ]
+      }
+    }
+  ],
+  "description": "AI-generated content on page 3, upper body text area"
+}</code></pre>
+</div>
+</div>
+<div class="paragraph">
+<p>The <code>page=3,rect=72,600,540,750</code> fragment identifies page 3 with a bounding rectangle expressed as <code>left,bottom,right,top</code> in PDF user space units (points, with origin at the lower-left corner of the page).</p>
+</div>
+</div>
+<div class="sect4">
+<h5 id="_example_video_combined_temporal_and_spatial_region"><a class="anchor" href="#_example_video_combined_temporal_and_spatial_region"></a>4.8.3.5. Example: Video — Combined Temporal and Spatial Region</h5>
+<div class="paragraph">
+<p>For video assets, AI modification may occur over a defined time window within a defined spatial area — for example, an AI-generated face replacement applied to a specific speaker during a specific segment. Combined temporal and spatial ranges may be used [C2PA §16.9.2.4]:</p>
+</div>
+<div class="listingblock">
+<div class="title">Combined Temporal and Spatial Region for AI Face Replacement in Video (C2PA §16.9.2.4)</div>
+<div class="content">
+<pre class="highlightjs highlight"><code class="language-json hljs" data-lang="json">{
+  "region": [
+    {
+      "type": "temporal",
+      "time": {
+        "type": "npt",
+        "start": "32.5",
+        "end": "47.0"
+      }
+    },
+    {
+      "type": "spatial",
+      "shape": {
+        "type": "rectangle",
+        "unit": "percent",
+        "origin": {
+          "x": 15.0,
+          "y": 5.0
+        },
+        "width": 30.0,
+        "height": 45.0
+      }
+    }
+  ],
+  "name": "AI Face Replacement — Speaker A",
+  "description": "Face of Speaker A replaced by AI during seconds 32.5 to 47.0 of the recording"
+}</code></pre>
+</div>
+</div>
+<div class="paragraph">
+<p>Two other range types are useful for video.</p>
+</div>
+<div class="dlist">
+<dl>
+<dt class="hdlist1">frame-based</dt>
+<dd>
+<p>This is useful when frame numbers are more meaningful than time offsets, such as in the case of an animation or a video with variable frame rate.</p>
+</dd>
+<dt class="hdlist1">item-based</dt>
+<dd>
+<p>When it is important to identify a single "track" of the video that was modified, such as only the caption or the audio. It can also be used to identify more semantic content items, such as subject&#8217;s face in the above example. See [C2PA §16.9.2.2.6] for more detail.</p>
+</dd>
+</dl>
+</div>
+</div>
+<div class="sect4">
+<h5 id="_example_audio_temporal_region_for_ai_replaced_vocal_phrase"><a class="anchor" href="#_example_audio_temporal_region_for_ai_replaced_vocal_phrase"></a>4.8.3.6. Example: Audio Temporal Region for AI-Replaced Vocal Phrase</h5>
+<div class="paragraph">
+<p>For audio and music assets, AI modification may apply only to a defined time range. For example, AI enhancement of a lead vocal, stem separation cleanup, noise reduction, or generative extension of a musical passage. A temporal range identifies the affected segment [C2PA §16.9.2.2.3, §16.9.2.2.6]:</p>
+</div>
+<div class="listingblock">
+<div class="title">Temporal Region for AI-Replaced Vocal Phrase in Audio (C2PA §16.9.2.4)</div>
+<div class="content">
+<pre class="highlightjs highlight"><code class="language-json hljs" data-lang="json">{
+  "region": [
+    {
+      "type": "temporal",
+      "time": {
+        "type": "npt",
+        "start": "68.00",
+        "end": "72.00"
+      }
+    }
+  ],
+  "name": "AI-Replaced Vocal Phrase",
+  "description": "Vocal phrase replaced by AI during seconds 68.00 to 72.00 of the recording"
+}</code></pre>
+</div>
+</div>
+<div class="paragraph">
+<p>Given that most audio is usually "multi-track", it is useful to also use item-based regions to identify a single "track" of the audio that was modified.</p>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="_capturing_the_ai_generation_recipe_using_inputto_ingredients"><a class="anchor" href="#_capturing_the_ai_generation_recipe_using_inputto_ingredients"></a>5. Capturing the AI Generation Recipe Using <code>inputTo</code> Ingredients</h2>
+<div class="sectionbody">
+<div class="sect2">
+<h3 id="_overview_2"><a class="anchor" href="#_overview_2"></a>5.1. Overview</h3>
+<div class="paragraph">
+<p>One piece of information that can be useful as part of AI provenance is the ability to record not just <em>what</em> was generated, but <em>how</em> it was instructed. The generation recipe — comprising the text prompts, negative prompts, seed values, reference images, style exemplars, and any other inputs provided to the AI system — constitutes essential provenance information for understanding the origin of an AI-generated asset.</p>
+</div>
+<div class="admonitionblock note">
+<table>
+<tr>
+<td class="icon">
+<i class="fa icon-note" title="Note"></i>
+</td>
+<td class="content">
+These pieces of information may contain personally identifiable information (PII) or other sensitive data. They should be treated accordingly.
+</td>
+</tr>
+</table>
+</div>
+<div class="paragraph">
+<p>C2PA provides a direct mechanism for this through the <strong><code>inputTo</code> relationship</strong> value of the <code>c2pa.ingredient.v3</code> assertion [C2PA §16.5.3]:</p>
+</div>
+<div class="dlist">
+<dl>
+<dt class="hdlist1">inputTo</dt>
+<dd>
+<p>This ingredient was used as input to a computational process, such as an AI/ML model, that led to the creation or modification of this asset.</p>
+</dd>
+</dl>
+</div>
+<div class="paragraph">
+<p>The <code>inputTo</code> relationship is explicitly designed to represent inputs to AI/ML inference processes, including both training dataset references and inference-time inputs [C2PA §16.5.1]. Unlike <code>parentOf</code> (which requires <code>c2pa.opened</code>) or <code>componentOf</code> (which requires <code>c2pa.placed</code>), the <code>inputTo</code> relationship carries no mandatory associated action in the <code>c2pa.actions.v2</code> assertion. The AI inference process itself produces the output; the inputs are contextual provenance rather than compositional derivation.</p>
+</div>
+<div class="admonitionblock note">
+<table>
+<tr>
+<td class="icon">
+<i class="fa icon-note" title="Note"></i>
+</td>
+<td class="content">
+An ingredient without a C2PA Manifest has unknown provenance. As of C2PA 2.5, ingredient validation does not record a status code for this condition; the informational code <code>ingredient.unknownProvenance</code>, still listed in [C2PA Appendix D.2], is deprecated and may appear only in validation results produced under earlier versions. For <code>inputTo</code> ingredients, this reflects the reality that many AI inputs — raw text prompts, hyperparameter sets — do not have associated C2PA Manifests.
+</td>
+</tr>
+</table>
+</div>
+</div>
+<div class="sect2">
+<h3 id="_representing_text_prompts_as_ingredients"><a class="anchor" href="#_representing_text_prompts_as_ingredients"></a>5.2. Representing Text Prompts as Ingredients</h3>
+<div class="paragraph">
+<p>A text prompt used to instruct a Generative AI model may be embedded directly within the manifest using an <strong>Embedded Data assertion</strong> referenced from the ingredient&#8217;s <code>data</code> field [C2PA §16.6.6, §16.5.6].</p>
+</div>
+<div class="admonitionblock note">
+<table>
+<tr>
+<td class="icon">
+<i class="fa icon-note" title="Note"></i>
+</td>
+<td class="content">
+A text prompt may contain personally identifiable information (PII) or other sensitive data. When embedding prompt text, claim generators should ensure that they have obtained appropriate consent from the prompt author and that the inclusion of such data complies with applicable privacy regulations and policies.
+</td>
+</tr>
+</table>
+</div>
+<div class="paragraph">
+<p><a href="#inputto-prompt-example"><code>inputTo</code> Ingredient Assertion for a Text Prompt</a> shows an <code>inputTo</code> ingredient assertion for a text prompt, with the <code>data</code> field referencing an embedded data assertion containing the prompt text, and the <code>dataTypes</code> field characterising the content as a generator prompt [C2PA §16.5.8.1].</p>
+</div>
+<div id="inputto-prompt-example" class="listingblock">
+<div class="title"><code>inputTo</code> Ingredient Assertion for a Text Prompt</div>
+<div class="content">
+<pre class="highlightjs highlight"><code class="language-json hljs" data-lang="json">{
+  "dc:title": "Generation Prompt",
+  "dc:format": "text/plain",
+  "relationship": "inputTo",
+  "description": "Text prompt provided to the diffusion model for this generation",
+  "data": {
+    "url": "self#jumbf=c2pa.assertions/c2pa.embedded-data",
+    "alg": "sha256",
+    "hash": "b64'&lt;base64&gt;'"
+  },
+  "dataTypes": [
+    {
+      "type": "c2pa.types.generator.prompt"
+    }
+  ]
+}</code></pre>
+</div>
+</div>
+<div class="paragraph">
+<p>The <code>dataTypes</code> field provides typed characterisation of the embedded data, enabling manifest consumers to identify prompt data without parsing its content [C2PA §16.5.8.1].</p>
+</div>
+</div>
+<div class="sect2">
+<h3 id="_representing_reference_images_as_ingredients"><a class="anchor" href="#_representing_reference_images_as_ingredients"></a>5.3. Representing Reference Images as Ingredients</h3>
+<div class="paragraph">
+<p>Where a reference image (e.g., a style reference, a seed image, etc.) is used as input to the AI inference process, it should be recorded as an <code>inputTo</code> ingredient. If the reference image&#8217;s active manifest is copied into the output asset&#8217;s Manifest Store, the ingredient shall include <code>activeManifest</code> referencing the manifest box, <code>claimSignature</code> referencing its signature box, and <code>validationResults</code> recording the ingredient validation results. The example shows representative validation results for a reference image with no ingredients; a generator must record all results produced by validation, including any failures, rather than copy these illustrative statuses. <a href="#inputto-reference-image-example"><code>inputTo</code> Ingredient Assertion for a Manifested Reference Image (C2PA §16.5.3, §16.5.6)</a> shows what such an ingredient assertion might look like.</p>
+</div>
+<div id="inputto-reference-image-example" class="listingblock">
+<div class="title"><code>inputTo</code> Ingredient Assertion for a Manifested Reference Image (C2PA §16.5.3, §16.5.6)</div>
+<div class="content">
+<pre class="highlightjs highlight"><code class="language-json hljs" data-lang="json">{
+  "dc:title": "Style Reference — Watercolour Exemplar",
+  "dc:format": "image/jpeg",
+  "relationship": "inputTo",
+  "description": "Reference image used to guide the diffusion model's visual style",
+  "activeManifest": {
+    "url": "self#jumbf=/c2pa/urn:c2pa:5E7B01FC-4932-4BAB-AB32-D4F12A8AA322",
+    "alg": "sha256",
+    "hash": "b64'&lt;base64&gt;'"
+  },
+  "claimSignature": {
+    "url": "self#jumbf=/c2pa/urn:c2pa:5E7B01FC-4932-4BAB-AB32-D4F12A8AA322/c2pa.signature",
+    "alg": "sha256",
+    "hash": "b64'&lt;base64&gt;'"
+  },
+  "validationResults": {
+    "activeManifest": {
+      "success": [
+        {
+          "code": "claimSignature.validated",
+          "url": "self#jumbf=/c2pa/urn:c2pa:5E7B01FC-4932-4BAB-AB32-D4F12A8AA322/c2pa.signature"
+        },
+        {
+          "code": "assertion.dataHash.match",
+          "url": "self#jumbf=/c2pa/urn:c2pa:5E7B01FC-4932-4BAB-AB32-D4F12A8AA322/c2pa.assertions/c2pa.hash.data"
+        }
+      ],
+      "informational": [],
+      "failure": []
+    },
+    "ingredientDeltas": []
+  }
+}</code></pre>
+</div>
+</div>
+<div class="paragraph">
+<p>If the reference image does not carry a C2PA Manifest, the <code>digitalSourceType</code> field shall be used on the ingredient assertion to characterise its source, as described in <a href="#dst-fields">Section 4.2, &#8220;The <code>digitalSourceType</code> Field&#8221;</a>.</p>
+</div>
+</div>
+<div class="sect2">
+<h3 id="_representing_multiple_inputs_a_complete_recipe"><a class="anchor" href="#_representing_multiple_inputs_a_complete_recipe"></a>5.4. Representing Multiple Inputs — A Complete Recipe</h3>
+<div class="paragraph">
+<p>Common Generative AI workflows can involve multiple distinct inputs: a positive prompt, a negative prompt, seed and hyperparameter values, a style reference image, and possibly a mask. Each of these should be recorded as a separate <code>inputTo</code> ingredient assertion, labelled according to the standard multiple-instance labelling rules:</p>
+</div>
+<div class="imageblock kroki">
+<div class="content">
+<img src="https://kroki.io/plantuml/svg/eNqFkk1uwjAQhfc5xYhtlUQE2FZK2wVZpEINSyQ0jYdgmtiWPaB210P0hD1JnUCiAhKs_GQ9f37zw9oAa3jXzLoBIS2VLLUKglagqmqCUeqvDgQ5KrkhxyNAB_mZwTmy7TMoWFvqDGnx31EmBqMtum0kkHGl5mgFPEklpKo6-_zKjV0QFx2SleouSkvIJOAB2KJUJNK60lbytpFlTkLi8d_n5TVKhkK6stZu36fLXq5cPor1GFIcHSYrJZXZ81LD7_cPLLSTXQ8WVjeGIQamT45N7XN0vGx8G7dej8-Jr1ThbWJyj5icEwv-8s432pAlVRJkDVbkubI9452hY6OzyT3uRe2Z6okLtNgQk3Uei8bUssR2RvHO6VPo6T349BIeGl8xe5ffL_cx5DWnvchmQZBDGD62C5UWnZr3op11L_1AT9LPolfJoCaDmg5qFvwBXl8AqA==" alt="Multiple `inputTo` Ingredient Assertions Representing a Generation Recipe">
+</div>
+<div class="title">Figure 2. Multiple <code>inputTo</code> Ingredient Assertions Representing a Generation Recipe</div>
+</div>
+</div>
+<div class="sect2">
+<h3 id="_representing_non_media_inputs_inference_hyperparameters"><a class="anchor" href="#_representing_non_media_inputs_inference_hyperparameters"></a>5.5. Representing Non-Media Inputs — Inference Hyperparameters</h3>
+<div class="paragraph">
+<p>Scalar values and structured parameters (e.g., random seed, guidance scale, number of inference steps) that do not have a natural file-based representation may be embedded as JSON in an embedded data assertion and referenced as an <code>inputTo</code> ingredient. The example uses an entity-specific data type because C2PA 2.5 does not define <code>c2pa.types.generator.parameters</code>. A separate seed ingredient can use the defined <code>c2pa.types.generator.seed</code> type:</p>
+</div>
+<div class="listingblock">
+<div class="title"><code>inputTo</code> Ingredient for Inference Hyperparameters</div>
+<div class="content">
+<pre class="highlightjs highlight"><code class="language-json hljs" data-lang="json">{
+  "dc:title": "Inference Parameters",
+  "dc:format": "application/json",
+  "relationship": "inputTo",
+  "description": "Inference hyperparameters used for this generation run",
+  "data": {
+    "url": "self#jumbf=c2pa.assertions/c2pa.embedded-data__1",
+    "alg": "sha256",
+    "hash": "b64'&lt;base64&gt;'"
+  },
+  "dataTypes": [
+    {
+      "type": "com.fabrikam.generator.parameters"
+    }
+  ]
+}</code></pre>
+</div>
+</div>
+<div class="paragraph">
+<p>The corresponding embedded data assertion would carry a JSON object such as:</p>
+</div>
+<div class="listingblock">
+<div class="title">Embedded Inference Parameters JSON</div>
+<div class="content">
+<pre class="highlightjs highlight"><code class="language-json hljs" data-lang="json">{
+  "seed": 2847391052,
+  "guidance_scale": 7.5,
+  "num_inference_steps": 50,
+  "scheduler": "DPMSolverMultistepScheduler"
+}</code></pre>
+</div>
+</div>
+</div>
+<div class="sect2">
+<h3 id="_training_data_references"><a class="anchor" href="#_training_data_references"></a>5.6. Training Data References</h3>
+<div class="paragraph">
+<p>In addition to inference-time inputs, the <code>inputTo</code> relationship may be used to reference the dataset used to train the AI model. C2PA §12.2.2.7 describes the <code>c2pa.hash.collection.data</code> assertion specifically for use with collections such as AI/ML training datasets, noting that this assertion can describe each folder of a training dataset for an AI/ML model [C2PA §12.2.2.7]. This enables verifiable, hash-bound association between the generated asset and the training corpus.</p>
+</div>
+<hr>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="_conclusion"><a class="anchor" href="#_conclusion"></a>6. Conclusion</h2>
+<div class="sectionbody">
+<div class="paragraph">
+<p>The C2PA Technical Specification for Content Credentials provides mechanisms for the verifiable labelling of Generative AI assets with its foundational data structures — manifests, assertions, claims, and cryptographic bindings.</p>
+</div>
+<div class="paragraph">
+<p>The key integration points described in this paper are:</p>
+</div>
+<div class="olist arabic">
+<ol class="arabic">
+<li>
+<p><strong>Standard Manifests</strong> which mandate the <code>c2pa.created</code> inception action with <code>digitalSourceType</code> as the primary machine-readable AI creation classification signal along with <code>c2pa.opened</code> for subsequent modifications.  It also accommodates <code>digitalSourceType</code> on ingredient assertions for un-manifested source assets.</p>
+</li>
+<li>
+<p>The <strong><code>c2pa.ai-disclosure</code> assertion</strong>, which provides granular model provenance, scientific domain classification, and human oversight level signals complementing the <code>digitalSourceType</code> classification.</p>
+</li>
+<li>
+<p><strong>Regions of Interest</strong> in the <code>changes</code> field of action assertions, enabling precise spatial, temporal, and textual localisation of AI-modified portions of an asset across image, document, and video formats.</p>
+</li>
+<li>
+<p><strong><code>inputTo</code> ingredient assertions</strong> (<code>c2pa.ingredient.v3</code>), which provide a normative, verifiable mechanism for capturing the complete AI generation recipe — prompts, reference assets, seed values, and model parameters — as cryptographically bound provenance data.</p>
+</li>
+</ol>
+</div>
+<div class="paragraph">
+<p>This specification for Content Credentials provides the technical foundation for a trustworthy, scalable, and interoperable ecosystem for Generative AI provenance disclosure.</p>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="_abbreviations"><a class="anchor" href="#_abbreviations"></a>Appendix A: Abbreviations</h2>
+<div class="sectionbody">
+<table class="tableblock frame-all grid-all stretch">
+<colgroup>
+<col style="width: 25%;">
+<col style="width: 75%;">
+</colgroup>
+<thead>
+<tr>
+<th class="tableblock halign-left valign-top">Abbreviation</th>
+<th class="tableblock halign-left valign-top">Expansion</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">AI</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Artificial Intelligence</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">C2PA</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Coalition for Content Provenance and Authenticity</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">IPTC</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">International Press Telecommunications Council</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">JUMBF</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">JPEG Universal Metadata Box Format</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">ML</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Machine Learning</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">NPT</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Normal Play Time (RFC 7826)</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">ROI</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Region of Interest</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</article>
+  </div>
+</main>
+</div>
+<footer class="footer">
+  <div class="footer-main">
+    <figure class="footer-brand">
+      <a class="logo" href="https://c2pa.org"><img src="../../../_/img/C2PA-logo.svg" alt="C2PA" width="96"></a>
+      <figcaption class="footer-brand-name"><a href="https://c2pa.org">C2PA</a></figcaption>
+    </figure>
+    <ul class="footer-brand-links">
+      <li><a href="https://c2pa.org" target="_blank" rel="noopener">Home</a></li>
+      <li><a href="https://spec.c2pa.org/specifications">Docs</a></li>
+      <li><a href="https://github.com/c2pa-org" target="_blank" rel="noopener">Project</a></li>
+    </ul>
+    <p class="footer-brand-follow">
+      <a href="https://twitter.com/c2pa_org" title="Follow us on Twitter" target="_blank" rel="noopener"><img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='%231d9bf0'%3E%3Cpath d='M23 3a10.9 10.9 0 01-3.14 1.53 4.48 4.48 0 00-7.86 3v1A10.66 10.66 0 013 4s-4 9 5 13a11.64 11.64 0 01-7 2s9 5 20 5a9.5 9.5 0 00-9-5.5c4.75 2.25 9 0 11-4s1-8.2 0-11c-.5-.55-.5-1-1-1.2z'/%3E%3C/svg%3E" alt="Twitter logo" class="logo" width="24" style="display:inline; margin-right:0.25em;"><span class="handle">@C2PA_org</span></a>
+    </p>
+  </div>
+  <div class="footer-legal">
+    <p>Copyright © 2026 Coalition for Content Provenance and Authenticity (C2PA). Except where noted, the content is licensed under a Creative Commons Attribution 4.0 International (CC BY 4.0) license.</p>
+    <p>The <a href="https://gitlab.com/antora/antora-ui-default" target="_blank" rel="noopener">UI for this site</a> is the Antora default UI, licensed under the MPL-2.0 license.</p>
+  </div>
+  <div class="footer-thanks">
+    <p>Thanks to our <a href="https://c2pa.org/membership/" target="_blank" rel="noopener">membership</a> for helping to make this project possible.</p>
+    <p>Authored in AsciiDoc.<br>Produced by <a href="https://antora.org" target="_blank" rel="noopener">Antora</a> and <a href="https://asciidoctor.org" target="_blank" rel="noopener">Asciidoctor</a>.</p>
+  </div>
+</footer>
+<script id="site-script" src="../../../_/js/site.js" data-ui-root-path="../../../_"></script>
+<script async src="../../../_/js/vendor/highlight.js"></script>
+  </body>
+</html>
