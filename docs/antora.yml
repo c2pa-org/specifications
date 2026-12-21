@@ -1,6 +1,6 @@
 name: specifications
 title: C2PA Specifications
-version: '2.5'
+version: '2.5.1'
 start_page: index.adoc
 nav:
 - modules/nav.adoc  
