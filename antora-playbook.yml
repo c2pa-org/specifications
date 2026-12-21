@@ -36,23 +36,23 @@ ui:
     contents: |
       <!DOCTYPE html>
       <meta charset="utf-8">
-      <meta http-equiv="refresh" content="0; url=../specifications/2.4/index.html">
-      <link rel="canonical" href="../specifications/2.4/index.html">
-      <script>location="../specifications/2.4/index.html"</script>
+      <meta http-equiv="refresh" content="0; url=../specifications/2.5.1/index.html">
+      <link rel="canonical" href="../specifications/2.5.1/index.html">
+      <script>location="../specifications/2.5.1/index.html"</script>
   - path: core/index.html
     contents: |
       <!DOCTYPE html>
       <meta charset="utf-8">
-      <meta http-equiv="refresh" content="0; url=../specifications/2.4/specs/C2PA_Specification.html">
-      <link rel="canonical" href="../specifications/2.4/specs/C2PA_Specification.html">
-      <script>location="../specifications/2.4/specs/C2PA_Specification.html"</script>
+      <meta http-equiv="refresh" content="0; url=../specifications/2.5.1/specs/C2PA_Specification.html">
+      <link rel="canonical" href="../specifications/2.5.1/specs/C2PA_Specification.html">
+      <script>location="../specifications/2.5.1/specs/C2PA_Specification.html"</script>
   - path: crjson/index.html
     contents: |
       <!DOCTYPE html>
       <meta charset="utf-8">
-      <meta http-equiv="refresh" content="0; url=../specifications/2.4/crJSON/crjson-format.html">
-      <link rel="canonical" href="../specifications/2.4/crJSON/crjson-format.html">
-      <script>location="../specifications/2.4/crJSON/crjson-format.html"</script>
+      <meta http-equiv="refresh" content="0; url=../specifications/2.5.1/crJSON/crjson-format.html">
+      <link rel="canonical" href="../specifications/2.5.1/crJSON/crjson-format.html">
+      <script>location="../specifications/2.5.1/crJSON/crjson-format.html"</script>
   - path: css/c2pa-branding.css
     contents: |
       :root {
