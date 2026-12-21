@@ -1,0 +1,58 @@
+{
+  "versions": [
+    {
+      "version": "1.0",
+      "url": "https://spec.c2pa.org/specifications/specifications/1.0/index.html",
+      "schemas": "https://spec.c2pa.org/specifications/specifications/1.0/specs/_attachments/C2PA_Schemas.zip"
+    },
+    {
+      "version": "1.1",
+      "url": "https://spec.c2pa.org/specifications/specifications/1.1/index.html",
+      "schemas": "https://spec.c2pa.org/specifications/specifications/1.1/specs/_attachments/C2PA_Schemas.zip"
+    },
+    {
+      "version": "1.2",
+      "url": "https://spec.c2pa.org/specifications/specifications/1.2/index.html",
+      "schemas": "https://spec.c2pa.org/specifications/specifications/1.2/specs/_attachments/C2PA_Schemas.zip"
+    },
+    {
+      "version": "1.3",
+      "url": "https://spec.c2pa.org/specifications/specifications/1.3/index.html",
+      "schemas": "https://spec.c2pa.org/specifications/specifications/1.3/specs/_attachments/C2PA_Schemas.zip"
+    },
+    {
+      "version": "1.4",
+      "url": "https://spec.c2pa.org/specifications/specifications/1.4/index.html"
+    },
+    {
+      "version": "2.0",
+      "url": "https://spec.c2pa.org/specifications/specifications/2.0/index.html",
+      "schemas": "https://spec.c2pa.org/specifications/specifications/2.0/specs/_attachments/C2PA_Schemas.zip"
+    },
+    {
+      "version": "2.1",
+      "url": "https://spec.c2pa.org/specifications/specifications/2.1/index.html",
+      "schemas": "https://spec.c2pa.org/specifications/specifications/2.1/specs/_attachments/C2PA_Schemas.zip"
+    },
+    {
+      "version": "2.2",
+      "url": "https://spec.c2pa.org/specifications/specifications/2.2/index.html",
+      "schemas": "https://spec.c2pa.org/specifications/specifications/2.2/specs/_attachments/C2PA_Schemas.zip"
+    },
+    {
+      "version": "2.3",
+      "url": "https://spec.c2pa.org/specifications/specifications/2.3/index.html",
+      "schemas": "https://spec.c2pa.org/specifications/specifications/2.3/specs/_attachments/C2PA_Schemas.zip"
+    },
+    {
+      "version": "2.4",
+      "url": "https://spec.c2pa.org/specifications/specifications/2.4/index.html",
+      "schemas": "https://spec.c2pa.org/specifications/specifications/2.4/specs/_attachments/C2PA_Schemas.zip"
+    },
+    {
+      "version": "2.5",
+      "url": "https://spec.c2pa.org/specifications/specifications/2.5/index.html",
+      "schemas": "https://spec.c2pa.org/specifications/specifications/2.5/specs/_attachments/C2PA_Schemas.zip"
+    }
+  ]
+}
