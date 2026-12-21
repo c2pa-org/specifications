@@ -21,6 +21,8 @@ This site contains the various specifications and informative documents produced
 
 == Recommendations
 * xref:2.4@identity:identity.adoc[Human and Organizational Identity Recommendation]
+* xref:2.5@ai-labelling:identification-of-content.adoc[Use of Content Credentials to identify synthetic and non-synthetic content]
+* xref:2.5@ai-labelling:ai-deployment-guidance.adoc[Content Credentials: Deployment Guidance]
 
 
 PDF Versions of these documents are also available via the Download button in the page header.

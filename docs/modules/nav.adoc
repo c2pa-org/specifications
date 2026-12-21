@@ -13,3 +13,5 @@
 ** xref:2.4@music:guidance_applying_content_credential_music_assets.adoc[Guidance for Music Assets]
 * Recommendations
 ** xref:2.4@identity:identity.adoc[Human and Organizational Identity Recommendation]
+** xref:2.5@ai-labelling:identification-of-content.adoc[Use of Content Credentials to identify synthetic and non-synthetic content]
+** xref:2.5@ai-labelling:ai-deployment-guidance.adoc[Content Credentials: Deployment Guidance]
