@@ -20,7 +20,7 @@ const documents = [
   ['ai-labelling', 'ai-deployment-guidance.pdf'],
 ];
 
-for (const version of [versions[0], versions.at(-1)]) {
+for (const version of [versions[0], versions.at(-1), ...versions.slice(1, -1).slice(0, 3)]) {
   const page = path.join(site, 'specifications', version, 'index.html');
   const document = createDocument(fs.readFileSync(page, 'utf8'));
   const links = Array.from(document.querySelectorAll('header .navbar-dropdown a.navbar-item'));
