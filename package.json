@@ -13,6 +13,7 @@
   },
   "scripts": {
     "llm-export": "node scripts/llm-export/generate.js build/site",
+    "test:downloads": "node --test scripts/test-download-menu.js",
     "test:llm-export": "node --test 'scripts/llm-export/test/*.test.js'"
   }
 }

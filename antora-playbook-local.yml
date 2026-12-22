@@ -76,6 +76,17 @@ ui:
       .navbar {
         background-color: #bababa !important;
       }
+
+      .navbar-dropdown.download-menu {
+        width: 24rem;
+        max-width: calc(100vw - 2rem);
+        max-height: calc(100vh - var(--navbar-height));
+        overflow-y: auto;
+      }
+      .navbar-dropdown.download-menu .navbar-item {
+        white-space: normal;
+        overflow-wrap: anywhere;
+      }
       
       .page-toolbar a[href*="edit"] {
         display: none;
@@ -273,20 +284,18 @@ ui:
               </div>
               <div class="navbar-item has-dropdown is-hoverable">
                 <div class="navbar-link">Download</div>
-                <div class="navbar-dropdown">
-                  <a class="navbar-item" href="{{{relativize '/specifications/2.3/specs/_attachments/C2PA_Specification.pdf'}}}" target="_blank">Technical Specifications (2.3)</a>
-                  <a class="navbar-item" href="{{{relativize '/specifications/2.3/explainer/_attachments/Explainer.pdf'}}}" target="_blank">Explainer (2.3)</a>
-                  <a class="navbar-item" href="{{{relativize '/specifications/2.3/guidance/_attachments/Guidance.pdf'}}}" target="_blank">Guidance for Implementers (2.3)</a>
-                  <a class="navbar-item" href="{{{relativize '/specifications/2.3/specs/_attachments/C2PA_Schemas.zip'}}}" target="_blank">CDDL and JSON Schemas (2.3)</a>
+                <div class="navbar-dropdown is-right download-menu">
+                  <a class="navbar-item" href="{{{relativize '/specifications/2.5.1/specs/_attachments/C2PA_Specification.pdf'}}}" target="_blank" rel="noopener">Technical Specification (2.5.1)</a>
+                  <a class="navbar-item" href="{{{relativize '/specifications/2.5.1/specs/_attachments/C2PA_Schemas.zip'}}}" target="_blank" rel="noopener">CDDL and JSON Schemas (2.5.1)</a>
                   <hr class="navbar-divider">
-                  <a class="navbar-item" href="{{{relativize '/specifications/2.2/specs/_attachments/C2PA_Specification.pdf'}}}" target="_blank">Technical Specifications (2.2)</a>
-                  <a class="navbar-item" href="{{{relativize '/specifications/2.2/explainer/_attachments/Explainer.pdf'}}}" target="_blank">Explainer (2.2)</a>
-                  <a class="navbar-item" href="{{{relativize '/specifications/1.3/ux/_attachments/UX_Recommendations.pdf'}}}" target="_blank">UX Recommendations</a>
-                  <a class="navbar-item" href="{{{relativize '/specifications/1.0/security/_attachments/Security_Considerations.pdf'}}}" target="_blank">Security Considerations</a>
-                  <a class="navbar-item" href="{{{relativize '/specifications/1.0/security/_attachments/Harms_Modelling.pdf'}}}" target="_blank">Harms Modelling</a>
+                  <a class="navbar-item" href="{{{relativize '/specifications/2.5/explainer/_attachments/Explainer.pdf'}}}" target="_blank" rel="noopener">Explainer (2.5)</a>
+                  <a class="navbar-item" href="{{{relativize '/specifications/2.5/guidance/_attachments/Guidance.pdf'}}}" target="_blank" rel="noopener">Guidance for Implementers (2.5)</a>
+                  <a class="navbar-item" href="{{{relativize '/specifications/2.2/ux/_attachments/UX_Recommendations.pdf'}}}" target="_blank" rel="noopener">UX Recommendations (2.2)</a>
+                  <a class="navbar-item" href="{{{relativize '/specifications/2.5/security/_attachments/Security_Considerations.pdf'}}}" target="_blank" rel="noopener">Security Considerations (2.5)</a>
+                  <a class="navbar-item" href="{{{relativize '/specifications/2.5/security/_attachments/Harms_Modelling.pdf'}}}" target="_blank" rel="noopener">Harms Modelling (2.5)</a>
                   <hr class="navbar-divider">
-                  <a class="navbar-item" href="{{{relativize '/specifications/2.5/ai-labelling/_attachments/identification-of-content.pdf'}}}" target="_blank">Use of Content Credentials to identify synthetic and non-synthetic content (2.5)</a>
-                  <a class="navbar-item" href="{{{relativize '/specifications/2.5/ai-labelling/_attachments/ai-deployment-guidance.pdf'}}}" target="_blank">Content Credentials: Deployment Guidance (2.5)</a>
+                  <a class="navbar-item" href="{{{relativize '/specifications/2.5/ai-labelling/_attachments/identification-of-content.pdf'}}}" target="_blank" rel="noopener">Use of Content Credentials to identify synthetic and non-synthetic content (2.5)</a>
+                  <a class="navbar-item" href="{{{relativize '/specifications/2.5/ai-labelling/_attachments/ai-deployment-guidance.pdf'}}}" target="_blank" rel="noopener">Content Credentials: Deployment Guidance (2.5)</a>
                 </div>
               </div>
               <a class="navbar-item github" href="https://github.com/c2pa-org" target="_blank" rel="noopener" aria-label="C2PA on GitHub" title="C2PA on GitHub">
