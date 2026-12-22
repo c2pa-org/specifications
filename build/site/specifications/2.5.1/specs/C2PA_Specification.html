@@ -53,6 +53,9 @@
             <a class="navbar-item" href="../../1.3/ux/_attachments/UX_Recommendations.pdf" target="_blank">UX Recommendations</a>
             <a class="navbar-item" href="../../1.0/security/_attachments/Security_Considerations.pdf" target="_blank">Security Considerations</a>
             <a class="navbar-item" href="../../1.0/security/_attachments/Harms_Modelling.pdf" target="_blank">Harms Modelling</a>
+            <hr class="navbar-divider">
+            <a class="navbar-item" href="../../2.5/ai-labelling/_attachments/identification-of-content.pdf" target="_blank">Use of Content Credentials to identify synthetic and non-synthetic content (2.5)</a>
+            <a class="navbar-item" href="../../2.5/ai-labelling/_attachments/ai-deployment-guidance.pdf" target="_blank">Content Credentials: Deployment Guidance (2.5)</a>
           </div>
         </div>
         <a class="navbar-item github" href="https://github.com/c2pa-org" target="_blank" rel="noopener" aria-label="C2PA on GitHub" title="C2PA on GitHub">
@@ -127,6 +130,12 @@
 <ul class="nav-list">
   <li class="nav-item" data-depth="2">
     <a class="nav-link" href="../../2.4/identity/identity.html">Human and Organizational Identity Recommendation</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../../2.5/ai-labelling/identification-of-content.html">Use of Content Credentials to identify synthetic and non-synthetic content</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../../2.5/ai-labelling/ai-deployment-guidance.html">Content Credentials: Deployment Guidance</a>
   </li>
 </ul>
   </li>
@@ -404,7 +413,7 @@
 </li>
 <li><a href="#version_history">Appendix F: Version History</a>
 <ul class="sectlevel2">
-<li><a href="#_2_5_1_in_development">F.1. 2.5.1 - In development</a></li>
+<li><a href="#_2_5_1_january_2027">F.1. 2.5.1 - January 2027</a></li>
 <li><a href="#_2_5_october_2026">F.2. 2.5 - October 2026</a></li>
 <li><a href="#_2_4_april_2026">F.3. 2.4 - April 2026</a></li>
 <li><a href="#_2_3_december_2025">F.4. 2.3 - December 2025</a></li>
@@ -5595,39 +5604,26 @@ This document does not require that the revocation status of a Time Stamping Aut
 <p>If the validator chooses not to perform an online OCSP check, it shall issue a <code>signingCredential.ocsp.skipped</code> informational code.</p>
 </div>
 <div class="paragraph">
-<p>If the validator attempts to query the OCSP responder but is unable to receive a response, the validator shall issue a <code>signingCredential.ocsp.inaccessible</code> informational code.</p>
+<p>If the validator attempts to query the OCSP responder but is unable to receive a response that is accepted per requirements 1 through 4 of <a href="https://www.rfc-editor.org/rfc/rfc6960">RFC 6960</a>, section 3.2, and whose OCSP signer is an "authorized responder" as defined by <a href="https://www.rfc-editor.org/rfc/rfc6960">RFC 6960</a>, section 4.2.2.2, the validator shall issue a <code>signingCredential.ocsp.inaccessible</code> informational code and end the online OCSP check.</p>
 </div>
 <div class="paragraph">
-<p>If a response is received and accepted per the requirements 1 - 4 of <a href="https://www.rfc-editor.org/rfc/rfc6960">RFC 6960</a>, section 3.2, it shall establish the signer&#8217;s certificate was not revoked at the time of signing if either of the following requirements is fulfilled:</p>
+<p>If such a response is received and the <code>certStatus</code> field of the response is <code>good</code>, it shall establish that the signer&#8217;s certificate was not revoked at the time of signing if either of the following requirements is fulfilled:</p>
 </div>
 <div class="ulist">
 <ul>
 <li>
-<p>The claim signature has a valid time stamp, and the attested time falls within the <code>(thisUpdate,nextUpdate)</code> interval of the response.</p>
+<p>The claim signature has a valid time stamp, the current time is no earlier than <code>thisUpdate</code>, and the attested time either is earlier than <code>thisUpdate</code> or falls within the <code>(thisUpdate,nextUpdate)</code> interval (or <code>(thisUpdate,producedAt + 24 hours)</code> if <code>nextUpdate</code> is not present).</p>
 </li>
 <li>
-<p>The claim signature does not have a valid time stamp but the current real-world time falls within the <code>(thisUpdate,nextUpdate)</code> interval of the response.</p>
+<p>The claim signature does not have a valid time stamp, and the current real-world time falls within the <code>(thisUpdate,nextUpdate)</code> interval (or <code>(thisUpdate,producedAt + 24 hours)</code> if <code>nextUpdate</code> is not present).</p>
 </li>
 </ul>
 </div>
 <div class="paragraph">
-<p>And both of the following requirements are fulfilled:</p>
-</div>
-<div class="ulist">
-<ul>
-<li>
-<p>The <code>certStatus</code> field of the response is <code>good</code>, or <code>revoked</code> but with a <code>revocationReason</code> of <code>removeFromCRL</code>.</p>
-</li>
-<li>
-<p>The OCSP signer of the response is an "authorized responder" as defined by <a href="https://www.rfc-editor.org/rfc/rfc6960">RFC 6960</a>, section 4.2.2.2.</p>
-</li>
-</ul>
+<p>If such a response is received and the <code>certStatus</code> field of the response is <code>revoked</code>, it shall establish that the signer&#8217;s certificate was not revoked at the time of signing if the claim signature has a valid time stamp and the effective revocation time of the response is after the attested time.</p>
 </div>
 <div class="paragraph">
-<p>If the <code>certStatus</code> field of the response is <code>revoked</code> but with a <code>revocationReason</code> that is not <code>removeFromCRL</code>, it shall establish that the signer&#8217;s certificate was not revoked at the time of signing if the claim signature has a valid time stamp and the effective revocation time of the response is after the attested time.</p>
-</div>
-<div class="paragraph">
-<p>If the above conditions are met, the certificate shall be considered not revoked at the time of signing, and the validator shall issue a <code>signingCredential.ocsp.notRevoked</code> success code.</p>
+<p>If the response establishes that the signer&#8217;s certificate was not revoked at the time of signing, the validator shall issue a <code>signingCredential.ocsp.notRevoked</code> success code.</p>
 </div>
 <div class="paragraph">
 <p>Otherwise:</p>
@@ -5635,10 +5631,10 @@ This document does not require that the revocation status of a Time Stamping Aut
 <div class="ulist">
 <ul>
 <li>
-<p>If the <code>certStatus</code> field of the response is <code>unknown</code>, a <code>signingCredential.ocsp.unknown</code> informational code shall be recorded.</p>
+<p>If the <code>certStatus</code> field of the response is <code>revoked</code>, the certificate shall be considered revoked and the claim shall be rejected with a <code>signingCredential.ocsp.revoked</code> failure code.</p>
 </li>
 <li>
-<p>Else, the certificate shall be considered revoked and the claim shall be rejected with a <code>signingCredential.ocsp.revoked</code> failure code.</p>
+<p>Else, the revocation status could not be determined from the response, and a <code>signingCredential.ocsp.unknown</code> informational code shall be recorded.</p>
 </li>
 </ul>
 </div>
@@ -7901,9 +7897,10 @@ livevideo-segment-map = {
 
 ; when continuityMethod == c2pa.manifestId, additional fields include:
 livevideo-segment-map-manifestId = {
-    ; <a href="#manifest-identifier">Section 9.1, &#8220;Uniquely Identifying C2PA Manifests and Assets&#8221;</a> of the C2PA Manifest of the previous segment
-    ; of the same track; absent only in the first segment of each track of
-    ; the live media stream, which starts the chain of that track
+    ; manifest identifier (see <a href="#manifest-identifier">Section 9.1, &#8220;Uniquely Identifying C2PA Manifests and Assets&#8221;</a>) of the C2PA
+    ; Manifest of the previous segment of the same track; absent only in
+    ; the first segment of each track of the live media stream, which
+    ; starts the chain of that track
     ? "previousManifestId" =&gt; tstr,
 }</code></pre>
 </div>
@@ -8049,7 +8046,7 @@ This requirement applies only to workflows that chose the <code>verifiable-segme
 <pre class="highlightjs highlight"><code class="language-cddl hljs" data-lang="cddl">verifiable-segment-info = COSE_Sign1_Tagged
 ; The protected header contains the signature algorithm ('alg')
 ; and optionally the "claimed time of signing" ('iat').
-; The unprotected header contains the the identifier of the session key ('kid').
+; The unprotected header contains the identifier of the session key ('kid').
 ; The payload is set to the CBOR serialized `segment-info-map`.
 
 segment-info-map = {
@@ -14819,7 +14816,7 @@ Although the field contains only a single region of interest, the <code>region-m
 <div class="sect5">
 <h6 id="_description_18"><a class="anchor" href="#_description_18"></a>16.6.3.2.1. Description</h6>
 <div class="paragraph">
-<p>This type is used to reference "Original Preservation Image(OPI)" in <a href="https://www.cipa.jp/std/documents/download_e.html?CIPA_DC-008-2026-E">Exif</a>. The OPI is introduced for recording authenticity of the image at the time of capture in which subsequent post image processing is not applied, along with metadata that describes image properties. This enables users to recognize the difference between the image at the time of capture and the main image developed through the image processing by camera systems when the main image has noticeable differences from the real scene. This assertion enables applications to reference the OPI through a Manifest as an element of provenance data.</p>
+<p>This type is used to reference "Original Preservation Image (OPI)" in <a href="https://www.cipa.jp/std/documents/download_e.html?CIPA_DC-008-2026-E">Exif</a>. The OPI is introduced for recording authenticity of the image at the time of capture in which subsequent post image processing is not applied, along with metadata that describes image properties. This enables users to recognize the difference between the image at the time of capture and the main image developed through the image processing by camera systems when the main image has noticeable differences from the real scene. This assertion enables applications to reference the OPI through a Manifest as an element of provenance data.</p>
 </div>
 <div class="paragraph">
 <p>Considering that OPI is normally recorded at the time of capture as an individual image in MPF, this assertion provides both of the following:</p>
@@ -14928,7 +14925,7 @@ The <code>original-preservation-image-params</code> structure shall use either t
 </div>
 <div class="listingblock">
 <div class="content">
-<pre class="highlightjs highlight"><code class="language-none hljs">// The case for reference Original Preservation Image(OPI) data located within the asset in MPF. //
+<pre class="highlightjs highlight"><code class="language-none hljs">// The case for reference Original Preservation Image (OPI) data located within the asset in MPF. //
 {
   "type": "exif.originalPreservationImage",
   "parameters": {
@@ -17955,7 +17952,7 @@ Non-BMFF-based audio formats which are being considered for addition to this spe
 <p>Since a single marker segment in JPEG 1 cannot be larger than 64K bytes, it is likely that multiple <strong>APP11</strong> segments will be required, and they shall be constructed as per the JPEG 1 standard and ISO 19566-5:2023, D.2. When writing multiple segments, they shall be written in sequential order, and they shall be contiguous (i.e., one segment immediately following the next).</p>
 </div>
 <div class="paragraph">
-<p>The same method described above shall also be applied to Exif compressed files(<a href="https://www.cipa.jp/std/documents/download_e.html?CIPA_DC-008-2026-E">Exif</a>, Section 3.2).</p>
+<p>The same method described above shall also be applied to Exif compressed files (<a href="https://www.cipa.jp/std/documents/download_e.html?CIPA_DC-008-2026-E">Exif</a>, Section 3.2).</p>
 </div>
 <div class="paragraph">
 <p>For <a href="https://www.cipa.jp/std/documents/download_e.html?CIPA_DC-007-2025_E">CIPA Multi-Picture Format (MPF)</a> assets, the C2PA Manifest Store shall be embedded as the data contained in an <strong>APP11</strong> marker segment of the first individual image (i.e., Exif image).</p>
@@ -18341,7 +18338,7 @@ Each box covers every page of its logical bitstream, in order, wherever those pa
 <div class="sect3">
 <h4 id="_embedding_manifests_into_tiff_based_assets"><a class="anchor" href="#_embedding_manifests_into_tiff_based_assets"></a>A.3.8. Embedding manifests into TIFF-based assets</h4>
 <div class="paragraph">
-<p>The <a href="https://helpx.adobe.com/content/dam/help/en/camera-raw/digital-negative/jcr_content/root/content/flex/items/position/position-par/download_section_733958301/download-1/DNG_Spec_1_7_1_0.pdf">DNG</a> format provides camera manufacturers to provide their camera raw formats in a standardized manner. DNG is based on which is based on <a href="https://www.iso.org/standard/29377.html">TIFF/EP</a> (which is, itself, based on <a href="https://www.itu.int/itudoc/itu-t/com16/tiff-fx/docs/tiff6.pdf">TIFF v6</a>).
+<p>The <a href="https://helpx.adobe.com/content/dam/help/en/camera-raw/digital-negative/jcr_content/root/content/flex/items/position/position-par/download_section_733958301/download-1/DNG_Spec_1_7_1_0.pdf">DNG</a> format provides camera manufacturers with a standardized way to define their camera raw formats. DNG is based on <a href="https://www.iso.org/standard/29377.html">TIFF/EP</a>, which is itself based on <a href="https://www.itu.int/itudoc/itu-t/com16/tiff-fx/docs/tiff6.pdf">TIFF v6</a>.
 An Exif uncompressed file (<a href="https://www.cipa.jp/std/documents/download_e.html?CIPA_DC-008-2026-E">Exif</a>, Section 3.2) is also based on TIFF.</p>
 </div>
 <div class="paragraph">
@@ -19735,7 +19732,7 @@ subset = { { offset = 16, length = 0 } }</code></pre>
 <div class="sect3">
 <h4 id="_general_62"><a class="anchor" href="#_general_62"></a>A.6.1. General</h4>
 <div class="paragraph">
-<p>Because of its longevity and being an <a href="https://pkware.cachefly.net/webdocs/casestudies/APPNOTE.TXT">openly published specification</a>, many command file formats are really ZIP archives, but with a specific organization of the content files. This includes formats such as <a href="https://www.w3.org/TR/epub/">EPUB</a>, <a href="https://www.iso.org/standard/61796.html">Office Open XML</a>, <a href="https://www.iso.org/standard/66376.html">Open Document</a>, <a href="https://www.ecma-international.org/publications-and-standards/standards/ecma-376/">OpenXPS</a> and <a href="https://github.com/bitwig/dawproject">DAWproject</a>.</p>
+<p>Because of its longevity and being an <a href="https://pkware.cachefly.net/webdocs/casestudies/APPNOTE.TXT">openly published specification</a>, many common file formats are really ZIP archives, but with a specific organization of the content files. This includes formats such as <a href="https://www.w3.org/TR/epub/">EPUB</a>, <a href="https://www.iso.org/standard/61796.html">Office Open XML</a>, <a href="https://www.iso.org/standard/66376.html">Open Document</a>, <a href="https://www.ecma-international.org/publications-and-standards/standards/ecma-376/">OpenXPS</a> and <a href="https://github.com/bitwig/dawproject">DAWproject</a>.</p>
 </div>
 </div>
 <div class="sect3">
@@ -19743,7 +19740,7 @@ subset = { { offset = 16, length = 0 } }</code></pre>
 <div class="sect4">
 <h5 id="_hashing_the_entries"><a class="anchor" href="#_hashing_the_entries"></a>A.6.2.1. Hashing the Entries</h5>
 <div class="paragraph">
-<p>A ZIP-based file format shall be hashed using a <a href="#_collection_data_hash">collection data hash</a>, where every entry contained in the ZIP, except the C2PA Manifest Store (<code>META-INF/content_credential.c2pa</code>), shall be included in the <code>uris</code> array, including directory entries. The <code>uri</code> value for each entry shall exactly match the ZIP entry name. The hash of each entry in the collection is computed over the entry&#8217;s <code>local file header</code> followed by content that can be compressed, encrypted or both, as well as any data description if present. The lengths of the <code>local file header</code>, the content, and the data description are determined as described in <a href="#_extras_for_zip">Extras for ZIP</a>. The hash algorithm used shall be specified in the <code>alg</code> field of the <a href="#_collection_data_hash">collection data hash</a> structure.</p>
+<p>A ZIP-based file format shall be hashed using a <a href="#_collection_data_hash">collection data hash</a>, where every entry contained in the ZIP, except the C2PA Manifest Store (<code>META-INF/content_credential.c2pa</code>), shall be included in the <code>uris</code> array, including directory entries. The <code>uri</code> value for each entry shall exactly match the ZIP entry name. The hash of each entry in the collection is computed over the entry&#8217;s <code>local file header</code> followed by content that can be compressed, encrypted or both, as well as any data descriptor if present. The lengths of the <code>local file header</code>, the content, and the data descriptor are determined as described in <a href="#_extras_for_zip">Extras for ZIP</a>. The hash algorithm used shall be specified in the <code>alg</code> field of the <a href="#_collection_data_hash">collection data hash</a> structure.</p>
 </div>
 <div class="admonitionblock note">
 <table>
@@ -22135,7 +22132,7 @@ Some IPTC Core properties have been superseded by newer versions in the IPTC Ext
 </tr>
 <tr>
 <td class="tableblock halign-left valign-top"><p class="tableblock"><code>signingCredential.ocsp.inaccessible</code></p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock">The validator attempted to perform an online OCSP check, but did not receive a response.</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">The validator attempted to perform an online OCSP check, but did not receive an acceptable response.</p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock">C2PA Claim Signature Box</p></td>
 </tr>
 <tr>
@@ -22145,7 +22142,7 @@ Some IPTC Core properties have been superseded by newer versions in the IPTC Ext
 </tr>
 <tr>
 <td class="tableblock halign-left valign-top"><p class="tableblock"><code>signingCredential.ocsp.unknown</code></p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock">The OCSP response contains an <code>unknown</code> status for the signing credential</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">The revocation status of the signing credential could not be determined from the OCSP response (for example, the response contains an <code>unknown</code> status or does not cover the relevant time).</p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock">C2PA Claim Signature Box</p></td>
 </tr>
 <tr>
@@ -22563,7 +22560,7 @@ Some IPTC Core properties have been superseded by newer versions in the IPTC Ext
 </tr>
 <tr>
 <td class="tableblock halign-left valign-top"><p class="tableblock"><code>livevideo.init.invalid</code></p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock">The initialization is not valid. For BMFF/CMAF content: (1) the init segment improperly contains a <code>mdat</code> box. For content contributed over Enhanced RTMP: (2) neither the C2PA Manifest identified by the segment&#8217;s <code>manifestId</code> nor a C2PA Manifest from which its session key was obtained was obtained before the segment is validated, or (3) the most recent codec configuration of a coded frame&#8217;s track is not the one bound by the segment&#8217;s binding C2PA Manifest.</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">The initialization is not valid. For BMFF/CMAF content: (1) the init segment improperly contains a <code>mdat</code> box. For content contributed over Enhanced RTMP: (2) before validating the segment, the validator obtained neither the C2PA Manifest identified by the segment&#8217;s <code>manifestId</code> nor a C2PA Manifest from which its session key was obtained, or (3) the most recent codec configuration of a coded frame&#8217;s track is not the one bound by the segment&#8217;s binding C2PA Manifest.</p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock">(not applicable)</p></td>
 </tr>
 <tr>
@@ -23462,7 +23459,7 @@ Some IPTC Core properties have been superseded by newer versions in the IPTC Ext
 <h2 id="version_history"><a class="anchor" href="#version_history"></a>Appendix F: Version History</h2>
 <div class="sectionbody">
 <div class="sect2">
-<h3 id="_2_5_1_in_development"><a class="anchor" href="#_2_5_1_in_development"></a>F.1. 2.5.1 - In development</h3>
+<h3 id="_2_5_1_january_2027"><a class="anchor" href="#_2_5_1_january_2027"></a>F.1. 2.5.1 - January 2027</h3>
 <div class="paragraph">
 <p>This maintenance release clarifies cryptographic, live media, embedding, and validation requirements and expands AI disclosure information.</p>
 </div>
@@ -27088,9 +27085,10 @@ livevideo-segment-map = {
 
 ; when continuityMethod == c2pa.manifestId, additional fields include:
 livevideo-segment-map-manifestId = {
-    ; <a href="#manifest-identifier">Section 9.1, &#8220;Uniquely Identifying C2PA Manifests and Assets&#8221;</a> of the C2PA Manifest of the previous segment
-    ; of the same track; absent only in the first segment of each track of
-    ; the live media stream, which starts the chain of that track
+    ; manifest identifier (see <a href="#manifest-identifier">Section 9.1, &#8220;Uniquely Identifying C2PA Manifests and Assets&#8221;</a>) of the C2PA
+    ; Manifest of the previous segment of the same track; absent only in
+    ; the first segment of each track of the live media stream, which
+    ; starts the chain of that track
     ? "previousManifestId" =&gt; tstr,
 }</code></pre>
 </div>
@@ -27103,7 +27101,7 @@ livevideo-segment-map-manifestId = {
 <pre class="highlightjs highlight"><code class="language-cddl hljs" data-lang="cddl">verifiable-segment-info = COSE_Sign1_Tagged
 ; The protected header contains the signature algorithm ('alg')
 ; and optionally the "claimed time of signing" ('iat').
-; The unprotected header contains the the identifier of the session key ('kid').
+; The unprotected header contains the identifier of the session key ('kid').
 ; The payload is set to the CBOR serialized `segment-info-map`.
 
 segment-info-map = {
@@ -27313,7 +27311,7 @@ IANA structured suffixes (<a href="https://www.iana.org/assignments/media-type-s
 <div class="sect3">
 <h4 id="_schema_and_example_25"><a class="anchor" href="#_schema_and_example_25"></a>H.3.2. Schema and Example</h4>
 <div class="paragraph">
-<p>The schema for this type is defined by the <code>data-box-map</code> rule in the <a href="https://www.rfc-editor.org/rfc/rfc8610">CDDL Definition</a> in <a href="#cddl_for_data_box">CDDL for data box</a>.:</p>
+<p>The schema for this type is defined by the <code>data-box-map</code> rule in the following <a href="https://www.rfc-editor.org/rfc/rfc8610">CDDL Definition</a>:</p>
 </div>
 <div id="cddl_for_data_box" class="listingblock">
 <div class="title">CDDL for data box</div>

@@ -53,6 +53,9 @@
             <a class="navbar-item" href="../../1.3/ux/_attachments/UX_Recommendations.pdf" target="_blank">UX Recommendations</a>
             <a class="navbar-item" href="../../1.0/security/_attachments/Security_Considerations.pdf" target="_blank">Security Considerations</a>
             <a class="navbar-item" href="../../1.0/security/_attachments/Harms_Modelling.pdf" target="_blank">Harms Modelling</a>
+            <hr class="navbar-divider">
+            <a class="navbar-item" href="../../2.5/ai-labelling/_attachments/identification-of-content.pdf" target="_blank">Use of Content Credentials to identify synthetic and non-synthetic content (2.5)</a>
+            <a class="navbar-item" href="../../2.5/ai-labelling/_attachments/ai-deployment-guidance.pdf" target="_blank">Content Credentials: Deployment Guidance (2.5)</a>
           </div>
         </div>
         <a class="navbar-item github" href="https://github.com/c2pa-org" target="_blank" rel="noopener" aria-label="C2PA on GitHub" title="C2PA on GitHub">
@@ -127,6 +130,12 @@
 <ul class="nav-list">
   <li class="nav-item" data-depth="2">
     <a class="nav-link" href="../../2.4/identity/identity.html">Human and Organizational Identity Recommendation</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../../2.5/ai-labelling/identification-of-content.html">Use of Content Credentials to identify synthetic and non-synthetic content</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../../2.5/ai-labelling/ai-deployment-guidance.html">Content Credentials: Deployment Guidance</a>
   </li>
 </ul>
   </li>
@@ -349,7 +358,7 @@
 <pre class="highlightjs highlight"><code class="language-json hljs" data-lang="json">{
   "@context": {
     "@vocab": "https://c2pa.org/crjson/",
-    "extras": "https://c2pa.org/crjson/extras/",
+    "extras": "https://c2pa.org/crjson/extras/"
   }
 }</code></pre>
 </div>
@@ -521,7 +530,7 @@
 </ul>
 </div>
 <div class="paragraph">
-<p>All <code>hash</code> values in hashed URI maps shall be Base64 strings with <code>b64'</code> prefix and suffixed with a single <code>'</code>.  (e.g., <code>b64&#8217;VGhpcyBpcyBhIHRlc3Q='</code>)</p>
+<p>All <code>hash</code> values in hashed URI maps shall be Base64 strings with <code>b64'</code> prefix and suffixed with a single <code>'</code>.  (e.g., <code>b64'VGhpcyBpcyBhIHRlc3Q='</code>)</p>
 </div>
 </div>
 <div class="sect3">
@@ -564,7 +573,7 @@
 <div class="sect3">
 <h4 id="assertions-fields"><a class="anchor" href="#assertions-fields"></a>3.6.1. General</h4>
 <div class="paragraph">
-<p>Each manifest object shall contain an <code>assertions</code> field whose value is an object keyed by assertion label. Each individual assertion shall be represented as an object, where the key is the label of the Assertion, and the value is an object containing the JSON-LD serialization derived from that Assertion.  If it is not possible to derive information from an assertion, then the key shall be present in the assertions object, but its value shall be an empty object.  Additionally, a generator may choose not to decode <a href="#custom_assertions">custom assertions</a>, in which case it shall represent them as empty objects.</p>
+<p>Each manifest object shall contain an <code>assertions</code> field whose value is an object keyed by assertion label. Each individual assertion shall be represented as an object, where the key is the label of the Assertion, and the value is an object containing the JSON-LD serialization derived from that Assertion.  If it is not possible to derive information from an assertion, then the key shall be present in the assertions object, but its value shall be an empty object.  Additionally, a generator may choose not to decode <a href="#_custom_assertions">custom assertions</a>, in which case it shall represent them as empty objects.</p>
 </div>
 </div>
 <div class="sect3">
@@ -667,7 +676,7 @@ The various terms and context namespaces in <a href="#json-ld-assertion">A JSON-
 <p>Since CBOR allows map keys of any type, whereas JSON-LD only allows strings as keys in object values, CBOR maps with keys other than UTF-8 strings shall have those keys converted to UTF-8 strings, as defined by the implementation.</p>
 </div>
 <div class="paragraph">
-<p>An example of a CBOR serialised assertion is shown in <a href="#actions-cbordiag">CBOR Diagnostics for an actions.v2 assertion</a>, and its equivalent JSON-LD representation is shown in <a href="#actions-json">JSON-LD representation of [actions-cbordiag]</a>.</p>
+<p>An example of a CBOR serialised assertion is shown in <a href="#actions-cbordiag">CBOR Diagnostics for an actions.v2 assertion</a>, and its equivalent JSON-LD representation is shown in <a href="#actions-json">JSON-LD representation of the CBOR actions.v2 assertion</a>.</p>
 </div>
 <div id="actions-cbordiag" class="listingblock">
 <div class="title">CBOR Diagnostics for an actions.v2 assertion</div>
@@ -694,7 +703,7 @@ The various terms and context namespaces in <a href="#json-ld-assertion">A JSON-
 </div>
 </div>
 <div id="actions-json" class="listingblock">
-<div class="title">JSON-LD representation of <a href="#actions-cbordiag">[actions-cbordiag]</a></div>
+<div class="title">JSON-LD representation of <a href="#actions-cbordiag">the CBOR actions.v2 assertion</a></div>
 <div class="content">
 <pre class="highlightjs highlight"><code class="language-json hljs" data-lang="json">"c2pa.actions.v2": {
   "actions": [
@@ -720,7 +729,7 @@ The various terms and context namespaces in <a href="#json-ld-assertion">A JSON-
 <div class="sect4">
 <h5 id="_byte_string_encoding"><a class="anchor" href="#_byte_string_encoding"></a>3.6.3.1. Byte string encoding</h5>
 <div class="paragraph">
-<p>crJSON normalizes CBOR byte-strings (<code>bstr</code>) into Base64 (<a href="#RFC4648">[RFC4648]</a>) string encodings, starting with the <code>b64'</code> prefix and suffixed with a single <code>'</code>. For example, the following fields would be serialized as such:</p>
+<p>crJSON normalizes CBOR byte-strings (<code>bstr</code>) into Base64 (<a href="https://www.rfc-editor.org/rfc/rfc4648.html">RFC4648</a>) string encodings, starting with the <code>b64'</code> prefix and suffixed with a single <code>'</code>. For example, the following fields would be serialized as such:</p>
 </div>
 <div class="ulist">
 <ul>
@@ -864,9 +873,10 @@ An X.509 certificate can contain all sorts of information, and implementations m
 <p>Each validation status entry is an object with a <code>code</code> (required), and optionally <code>url</code> and <code>explanation</code> fields.</p>
 </div>
 <div class="paragraph">
-<p>An example of a per-manifest <code>validationResults</code> object is shown in <a href="#results-example">[results-example]</a>.</p>
+<p>An example of a per-manifest <code>validationResults</code> object is shown in <a href="#results-example">Example of per-manifest validation results</a>.</p>
 </div>
 <div id="results-example" class="listingblock">
+<div class="title">Example of per-manifest validation results</div>
 <div class="content">
 <pre class="highlightjs highlight"><code class="language-json hljs" data-lang="json">"validationResults": {
   "success": [
