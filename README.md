@@ -6,6 +6,8 @@ The published site is available at <https://spec.c2pa.org/specifications/>. For 
 
 To build from the GitHub repositories, run `./buildsite.sh` from this repository root. To preview the site with local sibling checkouts, run `./buildsite-local.sh`. Both scripts use Docker and write the generated site to `build/site/`.
 
-The GitHub Pages workflow deploys the existing `build/site/` output when changes reach `main`; it does not currently run Antora. Regenerate and review the site output when documentation changes need to appear on the published site.
+The GitHub Pages workflow deploys the existing `build/site/` output when changes reach `main`; it does not run Antora or have credentials for the private content repositories. Regenerate and review the site output before publishing playbook or menu changes.
+
+The Download menu and its scoped wrapping styles are defined in both Antora playbooks. Keep them in sync and use one entry per document, labelled with its published version. After building, run `npm run test:downloads` to check for duplicate entries, missing files, and links that lag behind the available attachments. To check a build in another directory, set `SITE_DIR`.
 
 Learn more about C2PA at <https://c2pa.org/>.
