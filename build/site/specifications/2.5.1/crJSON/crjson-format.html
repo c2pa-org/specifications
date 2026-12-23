@@ -42,20 +42,18 @@
         </div>
         <div class="navbar-item has-dropdown is-hoverable">
           <div class="navbar-link">Download</div>
-          <div class="navbar-dropdown">
-            <a class="navbar-item" href="../../2.3/specs/_attachments/C2PA_Specification.pdf" target="_blank">Technical Specifications (2.3)</a>
-            <a class="navbar-item" href="../../2.3/explainer/_attachments/Explainer.pdf" target="_blank">Explainer (2.3)</a>
-            <a class="navbar-item" href="../../2.3/guidance/_attachments/Guidance.pdf" target="_blank">Guidance for Implementers (2.3)</a>
-            <a class="navbar-item" href="../../2.3/specs/_attachments/C2PA_Schemas.zip" target="_blank">CDDL and JSON Schemas (2.3)</a>
+          <div class="navbar-dropdown is-right download-menu">
+            <a class="navbar-item" href="../specs/_attachments/C2PA_Specification.pdf" target="_blank" rel="noopener">Technical Specification (2.5.1)</a>
+            <a class="navbar-item" href="../specs/_attachments/C2PA_Schemas.zip" target="_blank" rel="noopener">CDDL and JSON Schemas (2.5.1)</a>
             <hr class="navbar-divider">
-            <a class="navbar-item" href="../../2.2/specs/_attachments/C2PA_Specification.pdf" target="_blank">Technical Specifications (2.2)</a>
-            <a class="navbar-item" href="../../2.2/explainer/_attachments/Explainer.pdf" target="_blank">Explainer (2.2)</a>
-            <a class="navbar-item" href="../../1.3/ux/_attachments/UX_Recommendations.pdf" target="_blank">UX Recommendations</a>
-            <a class="navbar-item" href="../../1.0/security/_attachments/Security_Considerations.pdf" target="_blank">Security Considerations</a>
-            <a class="navbar-item" href="../../1.0/security/_attachments/Harms_Modelling.pdf" target="_blank">Harms Modelling</a>
+            <a class="navbar-item" href="../../2.5/explainer/_attachments/Explainer.pdf" target="_blank" rel="noopener">Explainer (2.5)</a>
+            <a class="navbar-item" href="../../2.5/guidance/_attachments/Guidance.pdf" target="_blank" rel="noopener">Guidance for Implementers (2.5)</a>
+            <a class="navbar-item" href="../../2.2/ux/_attachments/UX_Recommendations.pdf" target="_blank" rel="noopener">UX Recommendations (2.2)</a>
+            <a class="navbar-item" href="../../2.5/security/_attachments/Security_Considerations.pdf" target="_blank" rel="noopener">Security Considerations (2.5)</a>
+            <a class="navbar-item" href="../../2.5/security/_attachments/Harms_Modelling.pdf" target="_blank" rel="noopener">Harms Modelling (2.5)</a>
             <hr class="navbar-divider">
-            <a class="navbar-item" href="../../2.5/ai-labelling/_attachments/identification-of-content.pdf" target="_blank">Use of Content Credentials to identify synthetic and non-synthetic content (2.5)</a>
-            <a class="navbar-item" href="../../2.5/ai-labelling/_attachments/ai-deployment-guidance.pdf" target="_blank">Content Credentials: Deployment Guidance (2.5)</a>
+            <a class="navbar-item" href="../../2.5/ai-labelling/_attachments/identification-of-content.pdf" target="_blank" rel="noopener">Use of Content Credentials to identify synthetic and non-synthetic content (2.5)</a>
+            <a class="navbar-item" href="../../2.5/ai-labelling/_attachments/ai-deployment-guidance.pdf" target="_blank" rel="noopener">Content Credentials: Deployment Guidance (2.5)</a>
           </div>
         </div>
         <a class="navbar-item github" href="https://github.com/c2pa-org" target="_blank" rel="noopener" aria-label="C2PA on GitHub" title="C2PA on GitHub">
@@ -771,7 +769,7 @@ The various terms and context namespaces in <a href="#json-ld-assertion">A JSON-
 <p>The signature object consists of two mandatory fields - <code>algorithm</code> (which is the signature algorithm) and <code>certificateInfo</code>.  In addition, it may also contain a <code>timeStampInfo</code> field if the signing certificate contains a time stamp.  When signature information is unavailable, <code>signature</code> shall be present as an empty object <code>{}</code>.</p>
 </div>
 <div class="paragraph">
-<p>The value of the <code>algorithm</code> field shall be one of the strings defined in the <a href="../../2.4/specs/C2PA_Specification.html#_signature_algorithms" class="xref page">[C2PA specification</a>, such as "ES256" or "Ed25519", or "Unknown" if it is not one of the defined values.</p>
+<p>The value of the <code>algorithm</code> field shall be one of the strings defined in the <a href="../specs/C2PA_Specification.html#_signature_algorithms" class="xref page">C2PA specification</a>, such as "ES256" or "Ed25519", or "Unknown" if it is not one of the defined values.</p>
 </div>
 <div class="paragraph">
 <p>The <code>certificateInfo</code> field contains information about the signing certificate, such as the issuer, subject, validity period, and serial number. The JSON-LD representation of the X.509 leaf certificate (as defined in RFC5280) from the claim signature is based on a logical mapping of its ASN.1 serialisation as defined in RFC 5280 into a JSON-LD serialized object whose key is <code>certificateInfo</code>. An example certificate is in <a href="#json-ld-x509">An example signature field with X.509 certificate information, with no time stamp</a>. Additional mappings, such as the mapping of the distinguished name to JSON-LD should also be done in the most logical fashion possible.</p>

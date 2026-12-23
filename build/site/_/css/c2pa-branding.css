@@ -15,6 +15,17 @@ header.header {
   background-color: #bababa !important;
 }
 
+.navbar-dropdown.download-menu {
+  width: 24rem;
+  max-width: calc(100vw - 2rem);
+  max-height: calc(100vh - var(--navbar-height));
+  overflow-y: auto;
+}
+.navbar-dropdown.download-menu .navbar-item {
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+
 .page-toolbar a[href*="edit"] {
   display: none;
 }

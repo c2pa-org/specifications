@@ -42,20 +42,18 @@
         </div>
         <div class="navbar-item has-dropdown is-hoverable">
           <div class="navbar-link">Download</div>
-          <div class="navbar-dropdown">
-            <a class="navbar-item" href="../../2.3/specs/_attachments/C2PA_Specification.pdf" target="_blank">Technical Specifications (2.3)</a>
-            <a class="navbar-item" href="../../2.3/explainer/_attachments/Explainer.pdf" target="_blank">Explainer (2.3)</a>
-            <a class="navbar-item" href="../../2.3/guidance/_attachments/Guidance.pdf" target="_blank">Guidance for Implementers (2.3)</a>
-            <a class="navbar-item" href="../../2.3/specs/_attachments/C2PA_Schemas.zip" target="_blank">CDDL and JSON Schemas (2.3)</a>
+          <div class="navbar-dropdown is-right download-menu">
+            <a class="navbar-item" href="_attachments/C2PA_Specification.pdf" target="_blank" rel="noopener">Technical Specification (2.5.1)</a>
+            <a class="navbar-item" href="_attachments/C2PA_Schemas.zip" target="_blank" rel="noopener">CDDL and JSON Schemas (2.5.1)</a>
             <hr class="navbar-divider">
-            <a class="navbar-item" href="../../2.2/specs/_attachments/C2PA_Specification.pdf" target="_blank">Technical Specifications (2.2)</a>
-            <a class="navbar-item" href="../../2.2/explainer/_attachments/Explainer.pdf" target="_blank">Explainer (2.2)</a>
-            <a class="navbar-item" href="../../1.3/ux/_attachments/UX_Recommendations.pdf" target="_blank">UX Recommendations</a>
-            <a class="navbar-item" href="../../1.0/security/_attachments/Security_Considerations.pdf" target="_blank">Security Considerations</a>
-            <a class="navbar-item" href="../../1.0/security/_attachments/Harms_Modelling.pdf" target="_blank">Harms Modelling</a>
+            <a class="navbar-item" href="../../2.5/explainer/_attachments/Explainer.pdf" target="_blank" rel="noopener">Explainer (2.5)</a>
+            <a class="navbar-item" href="../../2.5/guidance/_attachments/Guidance.pdf" target="_blank" rel="noopener">Guidance for Implementers (2.5)</a>
+            <a class="navbar-item" href="../../2.2/ux/_attachments/UX_Recommendations.pdf" target="_blank" rel="noopener">UX Recommendations (2.2)</a>
+            <a class="navbar-item" href="../../2.5/security/_attachments/Security_Considerations.pdf" target="_blank" rel="noopener">Security Considerations (2.5)</a>
+            <a class="navbar-item" href="../../2.5/security/_attachments/Harms_Modelling.pdf" target="_blank" rel="noopener">Harms Modelling (2.5)</a>
             <hr class="navbar-divider">
-            <a class="navbar-item" href="../../2.5/ai-labelling/_attachments/identification-of-content.pdf" target="_blank">Use of Content Credentials to identify synthetic and non-synthetic content (2.5)</a>
-            <a class="navbar-item" href="../../2.5/ai-labelling/_attachments/ai-deployment-guidance.pdf" target="_blank">Content Credentials: Deployment Guidance (2.5)</a>
+            <a class="navbar-item" href="../../2.5/ai-labelling/_attachments/identification-of-content.pdf" target="_blank" rel="noopener">Use of Content Credentials to identify synthetic and non-synthetic content (2.5)</a>
+            <a class="navbar-item" href="../../2.5/ai-labelling/_attachments/ai-deployment-guidance.pdf" target="_blank" rel="noopener">Content Credentials: Deployment Guidance (2.5)</a>
           </div>
         </div>
         <a class="navbar-item github" href="https://github.com/c2pa-org" target="_blank" rel="noopener" aria-label="C2PA on GitHub" title="C2PA on GitHub">
@@ -16664,7 +16662,7 @@ compliance-reporting-map = {
 <div class="sect5">
 <h6 id="_security_considerations"><a class="anchor" href="#_security_considerations"></a>16.8.3.5.2. Security Considerations</h6>
 <div class="paragraph">
-<p>The <code>safetyReporting</code> object introduces an external reference. Validators resolving this URL shall adhere to the general security guidelines for external URL resolution defined in <a href="../../2.4/security/Security_Considerations.html" class="xref page">Security Considerations</a> to prevent vulnerabilities such as Server-Side Request Forgery (SSRF) or Denial-of-Service (DoS).</p>
+<p>The <code>safetyReporting</code> object introduces an external reference. Validators resolving this URL shall adhere to the general security guidelines for external URL resolution defined in <a href="#_retrieval_of_externally_referenced_data">Section B.3.3, &#8220;Retrieval of externally referenced data&#8221;</a> to prevent vulnerabilities such as Server-Side Request Forgery (SSRF) or Denial-of-Service (DoS).</p>
 </div>
 <div class="paragraph">
 <p>Reports transmitted to the safety reporting URL shall adhere to the normative rules established in <a href="#post_issuance_safety_reporting">Section 16.8.3.6, &#8220;Post-Issuance Safety Reporting Mechanism&#8221;</a>.</p>
@@ -20798,7 +20796,7 @@ Recompressing a record does not change its hash, because the hash covers uncompr
 <div class="sect2">
 <h3 id="_threats_and_security_considerations"><a class="anchor" href="#_threats_and_security_considerations"></a>B.3. Threats and Security Considerations</h3>
 <div class="paragraph">
-<p>Information security and privacy are principal concerns of C2PA. This section is a non-normative summary; the threat modelling process, the resulting threat model, security considerations for implementers, and related best practices are maintained separately at <a href="../../2.4/security/Security_Considerations.html" class="xref page">Security Considerations</a>.</p>
+<p>Information security and privacy are principal concerns of C2PA. This section is a non-normative summary; the threat modelling process, the resulting threat model, security considerations for implementers, and related best practices are maintained separately at <a href="../../2.5/security/Security_Considerations.html" class="xref page">Security Considerations</a>.</p>
 </div>
 <div class="sect3">
 <h4 id="_resource_exhaustion_when_hashing_compressed_members"><a class="anchor" href="#_resource_exhaustion_when_hashing_compressed_members"></a>B.3.1. Resource exhaustion when hashing compressed members</h4>
@@ -20903,16 +20901,16 @@ A conformant claim generator has no reason to emit an oversized member, so these
 <div class="ulist">
 <ul>
 <li>
-<p><a href="../../2.4/security/Security_Considerations.html" class="xref page">Security Considerations</a></p>
+<p><a href="../../2.5/security/Security_Considerations.html" class="xref page">Security Considerations</a></p>
 </li>
 <li>
-<p><a href="../../2.4/security/Harms_Modelling.html" class="xref page">Harms Modelling documentation</a>&#8201;&#8212;&#8201;the framework, methodology, and assessment carried out to date</p>
+<p><a href="../../2.5/security/Harms_Modelling.html" class="xref page">Harms Modelling documentation</a>&#8201;&#8212;&#8201;the framework, methodology, and assessment carried out to date</p>
 </li>
 <li>
-<p><a href="../../2.2/explainer/Explainer.html" class="xref page">Explainer</a></p>
+<p><a href="../../2.5/explainer/Explainer.html" class="xref page">Explainer</a></p>
 </li>
 <li>
-<p><a href="../../2.2/guidance/Guidance.html" class="xref page">Guidance for implementers</a></p>
+<p><a href="../../2.5/guidance/Guidance.html" class="xref page">Guidance for implementers</a></p>
 </li>
 <li>
 <p><a href="../../2.2/ux/UX_Recommendations.html" class="xref page">User experience guidance</a></p>
@@ -20935,7 +20933,7 @@ A conformant claim generator has no reason to emit an oversized member, so these
 <i class="fa icon-note" title="Note"></i>
 </td>
 <td class="content">
-A machine readable list of all the valid schemas and their fields can be found on the <a href="https://spec.c2pa.org/specifications/specifications/2.3/specs/_attachments/C2PA_Schemas.zip">C2PA Specification Website</a>.
+A machine readable list of all the valid schemas and their fields can be found on the <a href="https://spec.c2pa.org/specifications/specifications/2.5.1/specs/_attachments/C2PA_Schemas.zip">C2PA Specification Website</a>.
 </td>
 </tr>
 </table>
